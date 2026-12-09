@@ -123,6 +123,13 @@ Instance contains three public methods, `.start()`, `.close()` and `.destroy()`.
 
 Above types are located in `src/Utils/ecomEvent.ts`
 
+Events that carry `data`:
+
+| Event | data |
+| ----- | ---- |
+| `CONFIRMATION_CREATE_ORDER_SUCCEEDED` | `{ orderId }`: the number of the created order, the same as the order number shown to the customer |
+| `ACCESSORY_EXPOSURE`, `ACCESSORY_INFORMATION_OPEN`, `ACCESSORY_INFORMATION_CLOSE`, `ACCESSORY_INFORMATION_GALLERY_IMAGE_PAGING` | `{ id, label }` of the accessory |
+
 ## CSS specificity
 
 ⚠️ **We can guarantee to not overwrite any of the host site _CSS_. But it is possible for the host site to overwrite the styling in _Wayke Ecom_. Read how to prevent such overwrites below.**
