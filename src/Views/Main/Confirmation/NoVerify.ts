@@ -54,7 +54,8 @@ class NoVerify extends HtmlNode {
       ecomEvent(
         EcomView.MAIN,
         EcomEvent.CONFIRMATION_CREATE_ORDER_SUCCEEDED,
-        EcomStep.CONFIRMATION
+        EcomStep.CONFIRMATION,
+        { orderId: response.getOrderNumber() }
       );
 
       const paymentRequired = order?.isPaymentRequired;

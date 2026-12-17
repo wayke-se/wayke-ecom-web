@@ -32,6 +32,7 @@ const svSE = {
   },
   accessories: {
     title: 'Tillbehör',
+    free: 'Gratis',
     noSelected: 'Inga valda',
     changeButtonTitle: 'Ändra tillbehör',
     heading: 'Vill du köpa till ett tillbehör till din nya bil?',
