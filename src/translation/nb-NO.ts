@@ -32,6 +32,7 @@ const nbNO = {
   },
   accessories: {
     title: 'Tilbehør',
+    free: 'Gratis',
     noSelected: 'Ingen valgt',
     changeButtonTitle: 'Endre tilbehør',
     heading: 'Vil du kjøpe tilbehør til din nye bil?',

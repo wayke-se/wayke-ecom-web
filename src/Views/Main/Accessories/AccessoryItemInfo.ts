@@ -5,9 +5,9 @@ import ButtonClear from '../../../Components/Button/ButtonClear';
 import HtmlNode from '../../../Components/Extension/HtmlNode';
 import Gallery from '../../../Components/Gallery/Gallery';
 import { IAccessory } from '../../../sdk/orders/types';
+import { accessoryPrice } from '../../../Utils/accessoryPrice';
 import { waykeImage } from '../../../Utils/cdn';
 import ecomEvent, { EcomEvent, EcomStep, EcomView } from '../../../Utils/ecomEvent';
-import { prettyNumber } from '../../../Utils/format';
 import { asHtml } from '../../../Utils/parser';
 import { scrollTop } from '../../../Utils/scroll';
 
@@ -47,7 +47,7 @@ class AccessoryItemInfo extends HtmlNode {
 
   render() {
     const { accessory, selected, onClick, onClose } = this.props;
-    const { name, media, logoUrl, price, shortDescription, longDescription, salePrice } = accessory;
+    const { name, media, logoUrl, shortDescription, longDescription } = accessory;
 
     this.node.innerHTML = `
       <div class="waykeecom-nav-banner" id="${BUTTON_TOP_LEFT_NODE}"></div>
@@ -69,20 +69,7 @@ class AccessoryItemInfo extends HtmlNode {
       <div class="waykeecom-stack waykeecom-stack--3" id="${ACCESSORY_GALLERY_NODE}"></div>
       
       <div class="waykeecom-stack waykeecom-stack--3">
-        ${
-          salePrice
-            ? `<div class="waykeecom-text waykeecom-text--font-bold">${prettyNumber(salePrice, {
-                postfix: 'kr',
-              })}<span class="waykeecom-text waykeecom-text--tone-alt waykeecom-text--line-through"> (${prettyNumber(
-                price,
-                {
-                  postfix: 'kr',
-                }
-              )})</span></div>`
-            : `<div class="waykeecom-text waykeecom-text--font-bold">${prettyNumber(price, {
-                postfix: 'kr',
-              })}</div>`
-        }
+        <div class="waykeecom-text waykeecom-text--font-bold">${accessoryPrice(accessory)}</div>
       </div>
       <div class="waykeecom-stack waykeecom-stack--3">
         <div class="waykeecom-content waykeecom-text waykeecom-text--font-medium">

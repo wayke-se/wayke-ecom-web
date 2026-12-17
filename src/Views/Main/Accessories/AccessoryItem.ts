@@ -4,9 +4,9 @@ import { addOrRemoveAccessory } from '../../../Redux/action';
 import { WaykeStore } from '../../../Redux/store';
 import watch from '../../../Redux/watch';
 import { IAccessory } from '../../../sdk/orders/types';
+import { accessoryPrice } from '../../../Utils/accessoryPrice';
 import { waykeImage } from '../../../Utils/cdn';
 import ecomEvent, { EcomEvent, EcomStep, EcomView } from '../../../Utils/ecomEvent';
-import { prettyNumber } from '../../../Utils/format';
 import { createPortal, destroyPortal } from '../../../Utils/portal';
 import AccessoryItemInfo from './AccessoryItemInfo';
 
@@ -112,7 +112,7 @@ class AccessoryItem extends HtmlNode {
         description: accessory.shortDescription,
         logo: waykeImage(accessory.logoUrl, { format: 'png' }),
         image: waykeImage(accessory.media?.[0]?.url),
-        price: prettyNumber(accessory.price, { postfix: 'kr' }),
+        price: accessoryPrice(accessory),
         selected,
         onClick: () => this.onClick(),
         onInfo: () => this.onInfoOpen(),

@@ -4,6 +4,7 @@ import { WaykeStore } from '../../Redux/store';
 import { PaymentType } from '../../sdk';
 import ItemTileLarge from '../../Templates/ItemTileLarge';
 import KeyValueListItem from '../../Templates/KeyValueListItem';
+import { accessoryPrice } from '../../Utils/accessoryPrice';
 import { prettyNumber } from '../../Utils/format';
 import { extractPaymentType, findSelectedLoan } from '../Main/Financial/utils';
 
@@ -106,7 +107,7 @@ class Order extends StackNode {
                           .map((accessory) =>
                             KeyValueListItem({
                               key: accessory.name,
-                              value: prettyNumber(accessory.price, { postfix: 'kr' }),
+                              value: accessoryPrice(accessory),
                             })
                           )
                           .join('')}
