@@ -7,9 +7,9 @@ import { completeStage, goTo } from '../../../Redux/action';
 import { WaykeStore } from '../../../Redux/store';
 import watch from '../../../Redux/watch';
 import ListItem from '../../../Templates/ListItem';
+import { accessoryPrice } from '../../../Utils/accessoryPrice';
 import { waykeImage } from '../../../Utils/cdn';
 import ecomEvent, { EcomEvent, EcomStep, EcomView } from '../../../Utils/ecomEvent';
-import { prettyNumber } from '../../../Utils/format';
 import AccessoryList from './AccessoryList';
 
 const PROCEED = 'button-accessories-proceed';
@@ -80,7 +80,7 @@ class Accessories extends HtmlNode {
                     alt: accessory.name,
                   }
                 : undefined,
-              value: prettyNumber(accessory.price, { postfix: 'kr' }),
+              value: accessoryPrice(accessory),
             }))
           : [
               {
