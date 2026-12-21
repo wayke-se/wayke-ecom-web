@@ -1,7 +1,6 @@
 import i18next from '@i18n';
 import { PaymentOption } from '../../../@types/OrderOptions';
 import { PaymentLookup } from '../../../@types/PaymentLookup';
-import PieChart from '../../../Components/Chart/PieChart';
 import HtmlNode from '../../../Components/Extension/HtmlNode';
 import { waykeImage } from '../../../Utils/cdn';
 import {
@@ -15,7 +14,6 @@ import LoanDetailsDetailed from './LoanDetailsDetailed';
 import LoanDetailsMonthlyCost from './LoanDetailsMonthlyCost';
 
 const LOAN_DETAILS_MONTHLY_COST_NODE = 'finance-details-monthly-cost';
-const LOAN_DETAILS_PIE_CHART_NODE = 'finance-details-pie-chart-node';
 const LOAN_DETAILS_BASIC_NODE = 'finance-details-basic';
 const LOAN_DETAILS_DETAILED_NODE = 'finance-details-detailed';
 const LOAN_DETAILS_CAPTION_NODE = 'finance-details-caption';
@@ -31,7 +29,6 @@ class LoanDetails extends HtmlNode {
   private props: LoanDetailsProps;
   private contexts: {
     loanDetailsMontlyCost?: LoanDetailsMonthlyCost;
-    pieChart?: PieChart;
     loanDetailsBasic?: LoanDetailsBasic;
     loanDetailsDetailed?: LoanDetailsDetailed;
   } = {};
@@ -109,7 +106,6 @@ class LoanDetails extends HtmlNode {
     this.contexts.loanDetailsMontlyCost?.update({ monthlyCost, effectiveInterest });
     const captionNode = this.node.querySelector<HTMLElement>(`#${LOAN_DETAILS_CAPTION_NODE}`);
     if (captionNode) captionNode.innerHTML = captions.join('<br />');
-    this.contexts.pieChart?.update({ percentage: creditAmountPercentage });
     this.contexts.loanDetailsBasic?.update({
       downPayment,
       creditAmount,
@@ -135,29 +131,15 @@ class LoanDetails extends HtmlNode {
     } = this.extractProps();
 
     this.node.innerHTML = `
-      <div class="waykeecom-stepper__break">
-        <div class="waykeecom-shadow-box">
-          <div class="waykeecom-stack waykeecom-stack--3">
-            <div class="waykeecom-stack waykeecom-stack--1">
-              <img src="${loanOrgLogo}" alt="${loanOrgName} logotyp" class="waykeecom-image waykeecom-image--loan-logo" />
-            </div>
-          </div>
-          <div class="waykeecom-stack waykeecom-stack--3">
-            <div class="waykeecom-stack waykeecom-stack--1" id="${LOAN_DETAILS_MONTHLY_COST_NODE}"></div>
-            <div class="waykeecom-stack waykeecom-stack--1">
-              <div class="waykeecom-disclaimer-text" id="${LOAN_DETAILS_CAPTION_NODE}">${captions.join('<br />')}</div>
-            </div>
-          </div>
-          <div class="waykeecom-stack waykeecom-stack--3" id="${LOAN_DETAILS_PIE_CHART_NODE}"></div>
-          <div class="waykeecom-stack waykeecom-stack--3">
-            <div class="waykeecom-stack waykeecom-stack--2" id="${LOAN_DETAILS_BASIC_NODE}"></div>
-            <div class="waykeecom-stack waykeecom-stack--2">
-              <hr class="waykeecom-separator" />
-            </div>
-            <div class="waykeecom-stack waykeecom-stack--2" id="${LOAN_DETAILS_DETAILED_NODE}"></div>
-          </div>
+      <section class="waykeecom-loan-summary" aria-label="${i18next.t('loanDetails.summaryLabel', { name: loanOrgName })}">
+        <div class="waykeecom-loan-summary__head">
+          <img src="${loanOrgLogo}" alt="${loanOrgName}" class="waykeecom-loan-summary__logo" />
         </div>
-      </div>
+        <div id="${LOAN_DETAILS_MONTHLY_COST_NODE}" aria-live="polite"></div>
+        <p class="waykeecom-loan-summary__caption" id="${LOAN_DETAILS_CAPTION_NODE}">${captions.join('<br />')}</p>
+        <div class="waykeecom-loan-summary__split" id="${LOAN_DETAILS_BASIC_NODE}"></div>
+      </section>
+      <div class="waykeecom-loan-example" id="${LOAN_DETAILS_DETAILED_NODE}"></div>
     `;
 
     this.contexts.loanDetailsMontlyCost = new LoanDetailsMonthlyCost(
@@ -165,13 +147,6 @@ class LoanDetails extends HtmlNode {
       {
         monthlyCost,
         effectiveInterest,
-      }
-    );
-
-    this.contexts.pieChart = new PieChart(
-      this.node.querySelector<HTMLElement>(`#${LOAN_DETAILS_PIE_CHART_NODE}`),
-      {
-        percentage: creditAmountPercentage,
       }
     );
 

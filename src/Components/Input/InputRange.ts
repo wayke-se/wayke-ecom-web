@@ -25,6 +25,7 @@ interface InputRangeProps {
 
 class InputRange extends HtmlNode {
   private readonly props: InputRangeProps;
+  private focusedId?: string;
   private value: number;
   private inputFieldValue: number;
   private min: number;
@@ -63,13 +64,34 @@ class InputRange extends HtmlNode {
     this.isDisabled = !this.rangeSpan;
     const percentage = parseInt((100 * ((this.value - min) / this.rangeSpan)).toString(), 10);
     this.currentValueInPercentage = !isNaN(percentage) ? percentage : 0;
-    this.render();
+    this.renderKeepingFocus();
   }
 
   disabled(disabled: boolean) {
     if (this.isDisabled !== disabled) {
       this.isDisabled = disabled;
-      this.render();
+      this.renderKeepingFocus();
+    }
+  }
+
+  // A recalculation disables and re-renders the controls, which would drop keyboard
+  // focus on the page body. Remember where it was and put it back once they are enabled.
+  private renderKeepingFocus() {
+    const active = document.activeElement;
+    if (active?.id && this.node.contains(active)) {
+      this.focusedId = active.id;
+    }
+
+    this.render();
+
+    if (this.focusedId && !this.isDisabled) {
+      const focusLost = !document.activeElement || document.activeElement === document.body;
+      if (focusLost) {
+        this.node
+          .querySelector<HTMLElement>(`[id="${this.focusedId}"]`)
+          ?.focus({ preventScroll: true });
+      }
+      this.focusedId = undefined;
     }
   }
 
@@ -137,7 +159,7 @@ class InputRange extends HtmlNode {
   updateRangeSliderColor(element?: HTMLInputElement) {
     const elem = element || this.node.querySelector<HTMLInputElement>(`#${this.props.id}`);
     if (elem) {
-      elem.style.setProperty('--percentage', `${this.currentValueInPercentage}%`);
+      elem.style.setProperty('--waykeecom-range-percentage', `${this.currentValueInPercentage}%`);
     }
   }
 
@@ -154,9 +176,9 @@ class InputRange extends HtmlNode {
 
     this.node.innerHTML = `
       <div class="waykeecom-input-label">
-        <label for="${id}" class="waykeecom-input-label__label">${title}</label>
+        <label for="${id}-input" id="${id}-label" class="waykeecom-input-label__label">${title}</label>
       </div>
-      <div role="range">
+      <div>
         <div class="waykeecom-stack waykeecom-stack--1">
           <div class="waykeecom-input-text">
             <input
@@ -167,10 +189,10 @@ class InputRange extends HtmlNode {
               name="${name}"
               autocomplete="off"
               class="waykeecom-input-text__input"
-              ${(step === 0 || this.isDisabled || !allowSlider) && `disabled=""`}
+              ${step === 0 || this.isDisabled || !allowSlider ? `disabled=""` : ''}
               min="${this.min}"
               max="${this.max}"
-              ${step !== undefined && `step="${step}"`}
+              ${step !== undefined ? `step="${step}"` : ''}
             />
             ${unit ? `<div class="waykeecom-input-text__unit">${unit}</div>` : ''}
           </div>
@@ -183,13 +205,14 @@ class InputRange extends HtmlNode {
                 <input
                   type="range"
                   id="${id}"
+                  aria-labelledby="${id}-label"
                   min="${this.min}"
                   max="${this.max}"
-                  ${step !== undefined && `step="${step}"`}
+                  ${step !== undefined ? `step="${step}"` : ''}
                   value="${this.value}"
                   name="${name}"
                   class="waykeecom-input-range__input"
-                  ${this.isDisabled && `disabled=""`}
+                  ${this.isDisabled ? `disabled=""` : ''}
                 />
               </div>
             </div>

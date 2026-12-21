@@ -1,40 +1,68 @@
+/// The order's steps as one list. Every step is a row with a marker (its
+/// number, or a check once done) and its title. Only the current step opens;
+/// done steps show a short summary with "Ändra" at the top right; steps still
+/// to come are a single muted row, so the whole flow stays in view.
+
 @use '../../../helpers' as *;
 
 .#{$namespace}stepper {
   $root: &;
+  $marker-size: size(3);
 
-  margin: 0;
+  margin: size(3) 0 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid color(border, main);
 
   &__item {
-    // Current stage
-    // &--is-active {}
+    position: relative;
+    padding: size(2) 0;
+    border-bottom: 1px solid color(border, main);
 
-    // Completed stage
-    &--is-complete {
-      #{$root}__header {
-        justify-content: flex-start;
-        text-align: left;
-      }
-
-      #{$root}__stage {
-        display: none;
-      }
-
-      #{$root}__icon {
-        display: block;
-      }
+    &--is-active {
+      padding: size(3) 0;
     }
 
-    // Upcoming stage
+    // Upcoming step: just the row, muted
     &--is-disabled {
-      & > * {
-        opacity: 0.3;
+      #{$root}__title {
+        @include font-medium;
+
+        color: color(text, alt);
+      }
+
+      #{$root}__marker {
+        background-color: transparent;
+        border-color: color(border, main);
+        color: color(text, alt);
       }
 
       #{$root}__body {
         display: none;
+      }
+    }
+
+    &--is-complete {
+      #{$root}__marker {
+        background-color: color(semantic, success, fill);
+        border-color: color(semantic, success, fill);
+        color: color(text, inverted);
+      }
+
+      #{$root}__body {
+        margin-top: size(1.5);
+      }
+
+      // The summary's "Ändra" moves up beside the title
+      .#{$namespace}stepper__edit {
+        position: absolute;
+        top: size(2);
+        right: 0;
+        margin: 0;
+      }
+
+      #{$root}__header {
+        padding-right: size(14);
       }
     }
   }
@@ -42,22 +70,61 @@
   &__header {
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
+    gap: size(1.5);
+    min-height: $marker-size;
   }
 
-  &__icon {
-    display: none;
+  &__marker {
+    @include font-medium;
+    @include text(xs);
+
     flex-shrink: 0;
-    margin-right: size(1.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $marker-size;
+    height: $marker-size;
+    border: 1px solid color(primary, main);
+    border-radius: 50%;
+    background-color: color(primary, main);
+    color: color(primary, text);
+    font-variant-numeric: tabular-nums;
+
+    .#{$namespace}icon {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  &__title {
+    @include heading(md);
+
+    margin: 0;
+    color: color(text, strong);
+  }
+
+  &__item--is-active &__title {
+    @include heading(lg);
   }
 
   &__body {
-    margin-top: size(4);
+    margin-top: size(2);
   }
 
+  &__edit {
+    @include text(sm);
+  }
+
+  // A panel that breaks out to the dialog's edges on phones
   &__break {
-    padding: size(2);
-    background-color: color(bg, alt);
+    margin: 0 var(--#{$namespace}modal-gutter-negative-x);
+    padding: size(2) var(--#{$namespace}modal-gutter-x);
+    background-color: color(bg, document);
+
+    @media (width >= 600px) {
+      margin: 0;
+      padding: size(3);
+      border-radius: scss-var(border, radius, alt);
+    }
   }
 }

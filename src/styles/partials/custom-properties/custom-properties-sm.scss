@@ -1,11 +1,13 @@
-/// Root level custom properties (CSS variables)
+/// Root level custom properties from the sm breakpoint
 
+@use "sass:map";
+@use "sass:meta";
 @use '../../helpers' as *;
 
-#{$root-element} {
-  // Generate CSS variables for modal gutter
-  $modal-gutter-x: size(5);
-  $modal-gutter-y: size(5);
+@media #{meta.inspect(map.get($breakpoints, sm))} {
+  #{$root-element} {
+    @include create-modal-gutter(size(4), size(4));
 
-  @include create-modal-gutter($modal-gutter-x, $modal-gutter-y);
+    --#{$namespace}modal-outer-spacing: #{size(3)};
+  }
 }

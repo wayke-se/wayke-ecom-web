@@ -1,7 +1,9 @@
 @use '../../../helpers' as *;
 
 .#{$namespace}input-error {
+  @include font-medium;
+  @include text(sm);
+
   margin-top: size(0.5);
   color: color(semantic, error, text);
-  font-size: scss-var(font, size, xsmall);
 }

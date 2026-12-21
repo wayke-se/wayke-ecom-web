@@ -1,18 +1,16 @@
 @use '../../../helpers' as *;
 
 .#{$namespace}nav-banner {
-  margin-bottom: var(--#{$namespace}modal-gutter-y);
-  margin-left: var(--#{$namespace}modal-gutter-negative-x);
-  margin-right: var(--#{$namespace}modal-gutter-negative-x);
-  padding: size(2) var(--#{$namespace}modal-gutter-x);
-  background-color: color(bg, contrast);
-  color: color(text, inverted);
+  @include text(sm);
 
-  // Force color of link placed in this component
+  margin: calc(var(--#{$namespace}modal-gutter-y) * -1) var(--#{$namespace}modal-gutter-negative-x) var(--#{$namespace}modal-gutter-y);
+  padding: size(1.5) var(--#{$namespace}modal-gutter-x);
+  background-color: color(bg, alt);
+  color: color(text, strong);
+
   .#{$namespace}link {
     color: currentColor;
 
-    // Display flex instead of inline-flex to align correctly
     &--has-content {
       display: flex;
     }

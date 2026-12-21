@@ -1,5 +1,5 @@
+import i18next from '@i18n';
 import HtmlNode from '../../../Components/Extension/HtmlNode';
-import KeyValueListItem from '../../../Templates/KeyValueListItem';
 import { prettyNumber } from '../../../Utils/format';
 
 interface LoanDetailsBasicProps {
@@ -9,6 +9,7 @@ interface LoanDetailsBasicProps {
   creditAmountPercentage: number;
 }
 
+/** How the price splits between the down payment and the loan: a bar and its legend. */
 class LoanDetailsBasic extends HtmlNode {
   private props: LoanDetailsBasicProps;
 
@@ -27,35 +28,34 @@ class LoanDetailsBasic extends HtmlNode {
   render() {
     const { downPayment, creditAmount, downPaymentPercentage, creditAmountPercentage } = this.props;
     this.node.innerHTML = `
-      <ul class="waykeecom-key-value-list">
-        ${KeyValueListItem({
-          key: `
-            <div class="waykeecom-hstack waykeecom-hstack--spacing-1 waykeecom-hstack--align-center">
-              <div class="waykeecom-hstack__item waykeecom-hstack__item--no-shrink" aria-hidden="true">
-                <div class="waykeecom-chart-indicator waykeecom-chart-indicator--secondary"></div>
-              </div>
-              <div class="waykeecom-hstack__item">
-                Kontantinsats (${downPaymentPercentage} %)
-              </div>
-            </div>
-          `,
-          value: prettyNumber(downPayment, { postfix: 'kr' }),
-        })}
-        ${KeyValueListItem({
-          key: `
-            <div class="waykeecom-hstack waykeecom-hstack--spacing-1 waykeecom-hstack--align-center">
-              <div class="waykeecom-hstack__item waykeecom-hstack__item--no-shrink" aria-hidden="true">
-                <div class="waykeecom-chart-indicator waykeecom-chart-indicator--primary"></div>
-              </div>
-              <div class="waykeecom-hstack__item">
-                Lån (${creditAmountPercentage} %)
-              </div>
-            </div>
-          `,
-          value: prettyNumber(creditAmount, { postfix: 'kr' }),
-        })}
-      </ul>
+      <div class="waykeecom-loan-split">
+        <div class="waykeecom-loan-split__bar" aria-hidden="true">
+          <span class="waykeecom-loan-split__part waykeecom-loan-split__part--down-payment"></span>
+          <span class="waykeecom-loan-split__part waykeecom-loan-split__part--loan"></span>
+        </div>
+        <dl class="waykeecom-loan-split__legend">
+          <div class="waykeecom-loan-split__entry">
+            <dt class="waykeecom-loan-split__key">
+              <span class="waykeecom-loan-split__swatch waykeecom-loan-split__swatch--down-payment" aria-hidden="true"></span>
+              ${i18next.t('loanDetails.downPaymentShare', { percent: downPaymentPercentage })}
+            </dt>
+            <dd class="waykeecom-loan-split__value">${prettyNumber(downPayment, { postfix: 'kr' })}</dd>
+          </div>
+          <div class="waykeecom-loan-split__entry">
+            <dt class="waykeecom-loan-split__key">
+              <span class="waykeecom-loan-split__swatch waykeecom-loan-split__swatch--loan" aria-hidden="true"></span>
+              ${i18next.t('loanDetails.loanShare', { percent: creditAmountPercentage })}
+            </dt>
+            <dd class="waykeecom-loan-split__value">${prettyNumber(creditAmount, { postfix: 'kr' })}</dd>
+          </div>
+        </dl>
+      </div>
     `;
+
+    // Set through the CSSOM rather than a style attribute, which a host's CSP may refuse
+    const parts = this.node.querySelectorAll<HTMLElement>('.waykeecom-loan-split__part');
+    parts[0]?.style.setProperty('flex-grow', `${downPaymentPercentage}`);
+    parts[1]?.style.setProperty('flex-grow', `${creditAmountPercentage}`);
   }
 }
 

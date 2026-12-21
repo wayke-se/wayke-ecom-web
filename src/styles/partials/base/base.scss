@@ -3,10 +3,15 @@
 @use '../../helpers' as *;
 
 #{$root-element} {
-  @include font-light;
+  @include font-regular;
+  @include text(sm);
 
-  color-scheme: light; // Force light mode if host site has color-scheme set as meta tag
+  color-scheme: light; // The widget is light only, whatever the host page sets
   display: contents;
-  font-size: scss-var(font, size, regular);
-  line-height: scss-var(font, line-height, main);
+  color: color(text, main);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  word-spacing: normal;
+  white-space: normal;
 }

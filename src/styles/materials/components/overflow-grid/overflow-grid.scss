@@ -9,8 +9,11 @@
   position: relative;
   margin: size(-2) 0;
 
+  // Bleeds to the dialog's edges; clipped so the list's negative margins
+  // never make the dialog scroll sideways
   &__list-wrapper {
     margin: 0 var(--#{$namespace}modal-gutter-negative-x);
+    overflow: hidden;
   }
 
   &__list {

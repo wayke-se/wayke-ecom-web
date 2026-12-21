@@ -1,28 +1,18 @@
 @use '../../../helpers' as *;
 
 .#{$namespace}icon-content {
-  $icon-size: 1.2em;
-  $icon-margin: size(1);
-  $label-size: 1em;
-  $label-line-height: scss-var(font, line-height, main);
-
   display: flex;
+  gap: size(1);
 
   &__icon {
     flex-shrink: 0;
-    padding-right: $icon-margin;
-    margin-top: calc(($icon-size - $label-size * $label-line-height) / -2);
-    font-size: $icon-size;
-    color: color(action, main);
+    padding-top: 0.2em;
+    font-size: 1.1em;
+    color: color(semantic, success, fill);
   }
 
   &__content {
     flex: 1 1 auto;
-  }
-
-  &__label {
-    font-size: $label-size;
-    line-height: $label-line-height;
   }
 
   &__meta {

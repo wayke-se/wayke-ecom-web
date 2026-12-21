@@ -1,60 +1,98 @@
+/// Label and value on one row. Keys are secondary text, values are the
+/// content, both on the sm step so long lists (the representative example)
+/// stay calm. --large-value is for the amounts a choice rests on.
+
 @use '../../../helpers' as *;
 
 .#{$namespace}key-value-list {
-  --#{$namespace}key-font-size: #{scss-var(font, size, small)};
-  --#{$namespace}value-font-size: #{scss-var(font, size, small)};
-
-  $root: &;
-
   list-style: none;
   margin: 0;
   padding: 0;
 
-  &--large-value {
-    --#{$namespace}value-font-size: #{scss-var(font, size, large)};
-
-    @include font-bold;
-  }
-
   &__item {
+    @include text(sm);
+
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: size(2);
+    padding: size(0.75) 0;
+    break-inside: avoid;
 
     & + & {
-      margin-top: size(1);
+      border-top: 1px solid color(border, main);
     }
   }
 
   &__key {
-    @include font-medium;
-
-    flex-shrink: 0;
     display: flex;
     align-items: center;
-    max-width: 80%;
-    padding-right: size(2);
-    font-size: var(--#{$namespace}key-font-size);
-    line-height: scss-var(font, line-height, main);
-    margin-top: calc(((var(--#{$namespace}key-font-size) * #{scss-var(font, line-height, main)}) - (var(--#{$namespace}value-font-size) * #{scss-var(font, line-height, main)})) / -2);
+    gap: size(1);
+    min-width: 0;
+    color: color(text, alt);
   }
 
+  // A row with a thumbnail: name and value centred on the image
+  &__item--with-image {
+    align-items: center;
+  }
+
+  // The thumbnail's slot: a soft square, so a missing or broken photo keeps
+  // its place and the names still line up
   &__key-image {
     flex-shrink: 0;
     display: block;
     width: size(4);
     height: size(4);
-    border-radius: scss-var(border, radius, main);
-    object-fit: cover;
-    margin-right: size(1);
+    border-radius: scss-var(border, radius, xs);
+    background-color: color(bg, alt);
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   &__value {
-    flex: 1 1 auto;
+    @include font-medium;
+
+    flex: 0 1 auto;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: var(--#{$namespace}value-font-size);
-    line-height: scss-var(font, line-height, main);
+    color: color(text, strong);
     text-align: right;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  &--large-value &__item {
+    padding: size(0.5) 0;
+    border-top: 0;
+  }
+
+  &--large-value &__key {
+    @include font-medium;
+    @include text(sm);
+
+    color: color(text, main);
+  }
+
+  &--large-value &__value {
+    @include heading(xl);
+  }
+
+  // Two balanced columns from sm, read top to bottom so the order holds
+  &--columns {
+    @media (width >= 600px) {
+      column-count: 2;
+      column-gap: size(4);
+
+      .#{$namespace}key-value-list__item {
+        border-top: 0;
+        border-bottom: 1px solid color(border, main);
+      }
+    }
   }
 }

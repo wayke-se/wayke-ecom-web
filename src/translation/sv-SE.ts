@@ -1,5 +1,9 @@
 const svSE = {
   glossary: {
+    purchaseSteps: 'Köpets steg',
+    opensInNewTab: 'öppnas i ny flik',
+    step: 'Steg {{index}}',
+    completed: 'Färdigställt',
     change: 'Ändra',
     showPrevious: 'Visa föregående',
     showNext: 'Visa nästa',
@@ -14,7 +18,7 @@ const svSE = {
     add: 'Lägg till',
     chosen: 'Vald',
     ourAdvantages: 'Fördelar med att köpa bilen online hos oss',
-    showHelp: 'Stäng hjälp',
+    showHelp: 'Visa hjälp',
     closeHelp: 'Stäng hjälp',
     whatDoesThisMean: 'Vad betyder detta?',
     buyOnline: 'Köp online hos oss',
@@ -65,7 +69,7 @@ const svSE = {
     notAvailable: 'Den här bilen finns tyvärr inte längre tillgänglig.',
     socialIdNotMatchingError:
       'Personnummret i första steget matchar inte med det som är kopplat mot bankid',
-    confirmConditionsTitle: 'Jag godkänner {{link}}.',
+    confirmConditionsTitle: 'Jag godkänner {{link}}',
     insuranceText: 'samt har tagit del av information kring försäkringsförmedling',
     reserveButton: 'Reservera bilen',
     policyText: 'Dina personuppgifter behandlas och sparas i enlighet med vår {{link}}.',
@@ -279,6 +283,7 @@ const svSE = {
     financialEdit: 'Redigera finansiering',
   },
   loan: {
+    lockedByDealer: 'Låst av återförsäljaren',
     title: 'Billån',
     description: 'Finansiera bilen med billån via {{name}}.',
     creditScoringInfo:
@@ -295,10 +300,13 @@ const svSE = {
     proceedButton: 'Gå vidare',
   },
   loanDetails: {
+    summaryLabel: 'Ditt lån hos {{name}}',
+    downPaymentShare: 'Kontantinsats ({{percent}} %)',
+    loanShare: 'Lån ({{percent}} %)',
     disclaimerText: 'Den ränta du får sätts vid avtalskrivning.',
     showDetails: 'Visa detaljer',
     details: 'Detaljer',
-    repaymentPeriod: 'Avbetalningsperoid',
+    repaymentPeriod: 'Avbetalningsperiod',
     months: 'mån',
     interest: 'Ränta',
     effectiveInterest: 'Effektiv ränta',
@@ -314,7 +322,7 @@ const svSE = {
   loanDetailsDetailed: {
     showDetails: 'Visa detaljer',
     details: 'Detaljer',
-    repaymentPeriod: 'Avbetalningsperoid',
+    repaymentPeriod: 'Avbetalningsperiod',
     months: 'mån',
     interest: 'Ränta',
     effectiveInterest: 'Effektiv ränta',
@@ -362,7 +370,7 @@ const svSE = {
   stageCompletedFinancial: {
     downPayment: 'Kontantinsats',
     loanAmount: 'Lånebelopp',
-    repaymentPeriod: 'Avbetalningsperoid',
+    repaymentPeriod: 'Avbetalningsperiod',
     months: 'mån',
     monthlyCost: 'Månadskostnad för lånet',
     disclaimerText: 'Den ränta du får sätts vid avtalskrivning.',
@@ -395,7 +403,7 @@ const svSE = {
       'Bilen är inte reserverad ännu. Slutför ordern genom att klicka dig igenom nästkommande steg. Har du frågor under tiden? Kontakta [handlaren] på tel [telefonnummer].',
     downPayment: 'Kontantinsats',
     loanAmount: 'Lånebelopp',
-    repaymentPeriod: 'Avbetalningsperoid',
+    repaymentPeriod: 'Avbetalningsperiod',
     monthlyCost: 'Månadskostnad för lånet',
     disclaimer:
       '*Beräknat på X,XX % ränta (effektivt X,XX %). Den ränta du får sätts vid avtalskrivning.',
@@ -470,6 +478,7 @@ const svSE = {
     changeButtonTitle: 'Ändra försäkring',
   },
   tradeIn: {
+    changeAriaLabel: 'Ändra inbytesbil',
     title: 'Inbytesbil',
     mileage: 'Miltal',
     description: 'Beskrivning',

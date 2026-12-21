@@ -9,8 +9,10 @@ import { getPayment } from '../../../Data/getPayment';
 import { setPaymentLookupResponse } from '../../../Redux/action';
 import { WaykeStore } from '../../../Redux/store';
 import { IPaymentRangeSpec } from '../../../sdk';
+import Icon from '../../../Templates/Icon';
 import { convertPaymentLookupResponse } from '../../../Utils/convert';
 import ecomEvent, { EcomEvent, EcomStep, EcomView } from '../../../Utils/ecomEvent';
+import { prettyNumber } from '../../../Utils/format';
 import CreditAssessment, { DISCLAIMER_WRAPPER_NODE } from './CreditAssessment';
 import LoanDetails from './LoanDetails';
 
@@ -50,6 +52,18 @@ interface LoanProps {
 }
 
 type LoanNames = 'downPayment' | 'duration' | 'residual';
+
+/** A term the dealer has locked: shown as text, never as a control (2026:1011). */
+const LockedTerm = (title: string, value: string) => `
+  <dl class="waykeecom-locked-term">
+    <dt class="waykeecom-locked-term__label">${title}</dt>
+    <dd class="waykeecom-locked-term__value">${value}</dd>
+    <dd class="waykeecom-locked-term__note">
+      ${Icon('lock', { size: 14, className: 'waykeecom-locked-term__icon' })}
+      ${i18next.t('loan.lockedByDealer')}
+    </dd>
+  </dl>
+`;
 
 /** Which values the dealer's financing packaging has locked. */
 interface LockedFields {
@@ -192,6 +206,11 @@ class Loan extends HtmlNode {
     });
   }
 
+  private setLockedTerm(nodeId: string, title: string, value: string) {
+    const node = this.node.querySelector<HTMLDivElement>(`#${nodeId}`);
+    if (node) node.innerHTML = LockedTerm(title, value);
+  }
+
   render() {
     const { store, loan, onProceed } = this.props;
     const { order } = store.getState();
@@ -263,6 +282,14 @@ class Loan extends HtmlNode {
       );
     }
 
+    if (this.locked.downPayment) {
+      this.setLockedTerm(
+        DOWNPAYMENT_RANGE_NODE,
+        i18next.t('loan.downPaymentTitle'),
+        prettyNumber(this.paymentState.downPayment.current, { postfix: 'kr' })
+      );
+    }
+
     if (!this.locked.duration) {
       this.contexts.duration = new InputRange(
         this.node.querySelector<HTMLDivElement>(`#${DURATION_RANGE_NODE}`),
@@ -277,6 +304,22 @@ class Loan extends HtmlNode {
           step: this.paymentState.duration.step,
           unit: 'mån',
         }
+      );
+    }
+
+    if (this.locked.duration) {
+      this.setLockedTerm(
+        DURATION_RANGE_NODE,
+        i18next.t('loan.durationTitle'),
+        `${this.paymentState.duration.current} ${i18next.t('loanDetails.months')}`
+      );
+    }
+
+    if (this.paymentState.residual && this.locked.residual) {
+      this.setLockedTerm(
+        RESIDUAL_RANGE_NODE,
+        i18next.t('loan.residualTitle'),
+        `${Math.round(this.paymentState.residual.current * 100)} %`
       );
     }
 

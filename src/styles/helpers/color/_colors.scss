@@ -1,79 +1,110 @@
-/// All colors used across the projects should be declared in this file.
-/// Use colors declared in $color-defs in _definitions.scss and give them
-/// an abstract name in $colors. The colors are then fetched using the color() function.
+/// Colours, read from the namespaced design tokens on the root
+/// (partials/custom-properties). Use color(<role>, <variant>) in materials;
+/// never a hex value or an un-namespaced custom property.
 
 @use 'sass:map';
 @use '../variable' as *;
 
-// This map is used to declare variables to use for colors
+@function token($name) {
+  @return var(--#{$namespace}color-#{$name});
+}
+
 $colors: (
-  // Use theme-based colors instead of direct color references
+  // Neutral fill: default buttons, selected controls, slider track
   primary: (
-    main: var(--#{$namespace}-color-primary-main),
-    alt: var(--#{$namespace}-color-primary-alt),
-    text: var(--#{$namespace}-color-primary-text),
+    main: token(fill),
+    hover: token(fill-hover),
+    alt: token(surface-tertiary),
+    text: token(text-on-fill),
   ),
+  // Brand: the one call to action per step, brand accents
   action: (
-    main: var(--#{$namespace}-color-action-main),
-    alt: var(--#{$namespace}-color-action-alt),
-    text: var(--#{$namespace}-color-action-text),
+    main: token(fill-brand),
+    hover: token(fill-brand-hover),
+    alt: token(fill-brand-secondary),
+    alt-hover: token(fill-brand-secondary-hover),
+    alt-text: token(text-on-fill-brand-secondary),
+    text: token(text-on-fill-brand),
+  ),
+  secondary: (
+    main: token(fill-secondary),
+    hover: token(fill-secondary-hover),
+    text: token(text-on-fill-secondary),
   ),
   bg: (
-    main: var(--#{$namespace}-color-bg-main),
-    alt: var(--#{$namespace}-color-bg-alt),
-    contrast: var(--#{$namespace}-color-bg-contrast),
+    main: token(surface),
+    hover: token(surface-hover),
+    alt: token(surface-tertiary),
+    alt-hover: token(surface-tertiary-hover),
+    document: token(surface-secondary),
+    brand: token(surface-brand),
+    contrast: token(fill),
+    transparent-hover: token(fill-transparent-hover),
   ),
   text: (
-    main: var(--#{$namespace}-color-text-main),
-    alt: var(--#{$namespace}-color-text-alt),
-    inverted: var(--#{$namespace}-color-text-inverted),
+    main: token(text),
+    strong: token(text-strong),
+    alt: token(text-secondary),
+    inverted: token(text-on-fill),
+    brand: token(text-brand),
   ),
   link: (
-    main: var(--#{$namespace}-color-link-main),
+    main: token(link),
+    hover: token(link-hover),
   ),
   border: (
-    main: var(--#{$namespace}-color-border-main),
-    alt: var(--#{$namespace}-color-border-alt),
+    main: token(border),
+    hover: token(border-hover),
+    alt: token(border-secondary),
+    active: token(border-active),
+    brand: token(border-brand),
+  ),
+  input: (
+    bg: token(input-surface),
+    bg-hover: token(input-surface-hover),
+    border: token(input-border),
+    border-hover: token(input-border-hover),
+    text: token(input-text),
+    placeholder: token(input-placeholder),
   ),
   focus: (
-    main: var(--#{$namespace}-color-focus-main),
+    main: token(border-focus),
   ),
   disabled: (
-    bg: var(--#{$namespace}-color-disabled-bg),
-    text: var(--#{$namespace}-color-disabled-text),
+    bg: token(fill-disabled),
+    text: token(text-disabled),
   ),
   overlay: (
-    main: var(--#{$namespace}-color-overlay-main),
-  ),
-  chart: (
-    primary: var(--#{$namespace}-color-chart-primary),
-    secondary: var(--#{$namespace}-color-chart-secondary),
+    main: token(backdrop),
   ),
   semantic: (
     success: (
-      main: var(--#{$namespace}-color-semantic-success-main),
-      alt: var(--#{$namespace}-color-semantic-success-alt),
-      text: var(--#{$namespace}-color-semantic-success-text),
+      main: token(border-success),
+      alt: token(surface-success),
+      fill: token(fill-success),
+      text: token(text-success),
     ),
     error: (
-      main: var(--#{$namespace}-color-semantic-error-main),
-      alt: var(--#{$namespace}-color-semantic-error-alt),
-      text: var(--#{$namespace}-color-semantic-error-text),
+      main: token(border-critical),
+      alt: token(surface-critical),
+      fill: token(fill-critical),
+      text: token(text-critical),
     ),
     warning: (
-      main: var(--#{$namespace}-color-semantic-warning-main),
-      alt: var(--#{$namespace}-color-semantic-warning-alt),
-      text: var(--#{$namespace}-color-semantic-warning-text),
+      main: token(border-warning),
+      alt: token(surface-warning),
+      fill: token(icon-warning),
+      text: token(text-warning),
     ),
     info: (
-      main: var(--#{$namespace}-color-semantic-info-main),
-      alt: var(--#{$namespace}-color-semantic-info-alt),
-      text: var(--#{$namespace}-color-semantic-info-text),
+      main: token(border-info),
+      alt: token(surface-info),
+      fill: token(link),
+      text: token(text-info),
     ),
   ),
 );
 
-// This function is used to use colors in the project
 @function color($keys...) {
   $value: map.get($colors, $keys...);
 

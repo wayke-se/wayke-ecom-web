@@ -1,80 +1,90 @@
+/// Radio buttons and checkboxes. A radio (a choice between options) is drawn
+/// as a selectable card; a lone checkbox (consent) stays a plain row.
+
 @use '../../../helpers' as *;
 
 .#{$namespace}input-selection {
   $root: &;
+  $marker-size: 18px;
 
-  --#{$namespace}icon-size: #{size(2)};
-  --#{$namespace}icon-margin: #{size(1)};
-  --#{$namespace}label-size: #{scss-var(font, size, small)};
-  --#{$namespace}label-line-height: #{scss-var(font, line-height, main)};
+  position: relative;
 
+  // Radio as a card
+  &:has(#{$root}__input[type='radio']) {
+    padding: size(2);
+    border: 1px solid color(border, main);
+    border-radius: scss-var(border, radius, alt);
+    background-color: color(bg, main);
+    transition:
+      border-color scss-var(motion, duration, instant) scss-var(motion, ease),
+      background-color scss-var(motion, duration, instant) scss-var(motion, ease);
+
+    @include hover {
+      border-color: color(border, alt);
+    }
+
+    &:has(#{$root}__input:checked) {
+      border-color: color(border, active);
+      box-shadow: inset 0 0 0 1px color(border, active);
+    }
+
+    &:has(#{$root}__input:focus-visible) {
+      @include focus-style;
+    }
+
+    &:has(#{$root}__input[disabled]) {
+      border-style: dashed;
+    }
+
+    // The whole card selects the option
+    #{$root}__label::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+  }
+
+  // The native input stays in the accessibility tree, visually replaced by ::before
   &__input {
-    position: fixed;
-    left: -9999px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
     opacity: 0;
+    pointer-events: none;
 
-    // Radio Button
-    &[type='radio'] {
-      ~ #{$root}__header {
-        #{$root}__label {
-          &::before {
-            border-radius: 50%;
-          }
-        }
-      }
-
-      &:checked {
-        ~ #{$root}__header {
-          #{$root}__label {
-            &::before {
-              background-color: color(bg, main);
-              box-shadow: inset 0 0 0 size(0.625) color(action, main);
-            }
-          }
-        }
-      }
+    &[type='radio'] ~ #{$root}__header #{$root}__label::before {
+      border-radius: 50%;
     }
 
-    // Checkbox
+    &[type='radio']:checked ~ #{$root}__header #{$root}__label::before {
+      border-color: color(primary, main);
+      box-shadow: inset 0 0 0 5px color(primary, main);
+    }
+
+    &[type='checkbox'] ~ #{$root}__header #{$root}__label::before {
+      border-radius: scss-var(border, radius, xs);
+    }
+
+    &[type='checkbox']:checked ~ #{$root}__header #{$root}__label::before {
+      border-color: color(primary, main);
+      background-color: color(primary, main);
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
+      background-repeat: no-repeat;
+      background-size: 70%;
+      background-position: 50%;
+    }
+
+    &[disabled] ~ #{$root}__header {
+      color: color(disabled, text);
+      cursor: not-allowed;
+    }
+
     &[type='checkbox'] {
-      ~ #{$root}__header {
-        #{$root}__label {
-          &::before {
-            border-radius: scss-var(border, radius, main);
-          }
-        }
-      }
-
-      &:checked {
-        ~ #{$root}__header {
-          #{$root}__label {
-            &::before {
-              background-color: color(action, main);
-              background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M12.3 3.3 6 9.6 3.7 7.3c-.4-.4-1-.4-1.4 0-.4.4-.4 1 0 1.4l3 3c.4.4 1 .4 1.4 0l7-7c.4-.4.4-1 0-1.4-.4-.4-1-.4-1.4 0z" fill="%23#{str-replace(#{color(action, text)}, "#", "")}"/></svg>');
-              background-repeat: no-repeat;
-              background-size: calc(var(--#{$namespace}icon-size) * 0.6);
-              background-position: 50%;
-            }
-          }
-        }
-      }
-    }
-
-    &[disabled] {
-      ~ #{$root}__header {
-        opacity: 0.37;
-        cursor: not-allowed;
-      }
-    }
-
-    @include focus {
-      outline: none;
-
-      ~ #{$root}__header {
-        #{$root}__label {
-          &::before {
-            @include focus-style;
-          }
+      @include focus {
+        ~ #{$root}__header #{$root}__label::before {
+          @include focus-style;
         }
       }
     }
@@ -82,36 +92,83 @@
 
   &__header {
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
+    gap: size(2);
   }
 
   &__label {
+    @include font-medium;
+    @include text(sm);
+
     flex: 1 1 auto;
     display: flex;
-    line-height: var(--#{$namespace}label-line-height);
+    gap: size(1.5);
+    min-width: 0;
+    color: color(text, strong);
+    cursor: pointer;
     user-select: none;
 
     &::before {
       content: '';
       flex-shrink: 0;
-      width: var(--#{$namespace}icon-size);
-      height: var(--#{$namespace}icon-size);
-      margin-right: var(--#{$namespace}icon-margin);
-      margin-top: calc((var(--#{$namespace}icon-size) - var(--#{$namespace}label-size) * var(--#{$namespace}label-line-height)) / -2);
-      background-color: color(bg, alt);
-      cursor: pointer;
+      width: $marker-size;
+      height: $marker-size;
+      margin-top: 1px;
+      border: 1px solid color(input, border);
+      background-color: color(input, bg);
+      transition: box-shadow scss-var(motion, duration, instant) scss-var(motion, ease);
     }
   }
 
+  // Price and figures on the right of a card: never below 16px bold (2026:1011)
   &__meta {
+    @include font-bold;
+    @include text(md);
+
     flex-shrink: 0;
-    padding-left: size(2);
+    color: color(text, strong);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+
+    .#{$namespace}text {
+      font: inherit;
+    }
   }
 
   &__description {
+    @include text(sm);
+
     display: block;
-    padding-top: size(1);
-    padding-left: calc(var(--#{$namespace}icon-size) + var(--#{$namespace}icon-margin));
-    font-size: scss-var(font, size, xsmall);
+    margin-top: size(1);
+    padding-left: calc(#{$marker-size} + #{size(1.5)});
+    color: color(text, alt);
+
+    // Inside a card, a description needs no box of its own
+    .#{$namespace}box {
+      padding: 0;
+      background: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &__label::before {
+      transition: none;
+    }
+  }
+
+  // Box shadows are dropped in forced colours: draw the selection with outlines and fills
+  @media (forced-colors: active) {
+    &:has(#{$root}__input[type='radio']:checked) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    &__input:checked ~ #{$root}__header #{$root}__label::before {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      box-shadow: inset 0 0 0 4px Canvas;
+    }
   }
 }

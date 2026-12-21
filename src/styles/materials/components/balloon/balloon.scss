@@ -1,10 +1,11 @@
 @use '../../../helpers' as *;
 
 .#{$namespace}balloon {
+  @include text(sm);
+
   padding: size(2);
   background-color: color(bg, alt);
   border-radius: scss-var(border, radius, alt);
-  font-size: scss-var(font, size, small);
 
   &--info {
     background-color: color(semantic, info, alt);

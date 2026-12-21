@@ -1,0 +1,11 @@
+/// Root level partials: tokens, fonts, keyframes, resets and base styling.
+/// These are not nested under the root element since they declare it
+/// themselves (or are at-rules that must stay at the top level).
+
+@use '../helpers/breakpoint' as breakpoint;
+@use '../partials/custom-properties/custom-properties';
+@use '../partials/custom-properties/custom-properties-sm';
+@use '../partials/font-face/font-face';
+@use '../partials/keyframes/keyframes';
+@use '../partials/reset';
+@use '../partials/base/base';

@@ -1,12 +1,14 @@
+/// The car being bought, kept above the steps: image, seller, model and price.
+
 @use '../../../helpers' as *;
 
 .#{$namespace}preview-card {
   display: flex;
-  align-items: stretch;
-  justify-content: center;
+  align-items: center;
+  gap: size(2);
+  padding: size(1);
   background-color: color(bg, alt);
   border-radius: scss-var(border, radius, alt);
-  overflow: hidden;
 
   &__media {
     flex-shrink: 0;
@@ -14,44 +16,48 @@
 
   &__image {
     display: block;
-    width: size(9.5);
-    min-height: size(9.5);
-    height: 100%;
+    width: size(12);
+    height: size(8);
+    border-radius: scss-var(border, radius, main);
     object-fit: cover;
   }
 
   &__body {
     flex: 1 1 auto;
-    padding: size(1.5);
     min-width: 0;
+    padding: size(0.5) size(1) size(0.5) 0;
   }
 
   &__seller {
     @include font-regular;
+    @include text(xs);
 
-    margin-bottom: size(0.25);
-    color: color(primary, main);
-    font-size: scss-var(font, size, xsmall);
+    color: color(text, alt);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   &__heading {
-    font-size: scss-var(font, size, small);
+    @include text(sm);
+
+    color: color(text, main);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   &__title {
-    @include font-bold;
+    @include font-medium;
+
+    color: color(text, strong);
   }
 
   &__price {
-    @include font-medium;
+    @include font-bold;
+    @include text(sm);
 
-    margin-top: size(0.5);
-    font-size: scss-var(font, size, small);
+    color: color(text, strong);
+    font-variant-numeric: tabular-nums;
   }
 }

@@ -44,7 +44,7 @@ class ButtonAlt extends HtmlNode {
         type="button"
         ${id ? `id="${id}"` : ''}
         title="${title}"
-        ${disabled && `disabled=""`}
+        ${disabled ? `disabled=""` : ''}
         class="waykeecom-button waykeecom-button--full-width waykeecom-button--action-alt"
       >
         <span class="waykeecom-button__content">${title}</span>

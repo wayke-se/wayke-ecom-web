@@ -5,4 +5,10 @@
   width: 1em;
   height: 1em;
   fill: currentColor;
+
+  // Lucide icons are drawn with strokes, not fills
+  &--lucide {
+    fill: none;
+    stroke: currentColor;
+  }
 }

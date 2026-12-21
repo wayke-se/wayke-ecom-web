@@ -73,13 +73,15 @@ class Accessories extends HtmlNode {
         keyValueList: !!state.accessories.length
           ? state.accessories.map((accessory) => ({
               key: accessory.name,
+              // Every row gets a thumbnail slot, so the names line up even when
+              // an accessory has no photo
               image: accessory.media[0]
                 ? {
                     src: waykeImage(accessory.media[0].url, { width: 64 }),
                     srcSet: `${waykeImage(accessory.media[0].url, { width: 128 })} 2x`,
-                    alt: accessory.name,
+                    alt: '',
                   }
-                : undefined,
+                : { src: '', alt: '' },
               value: prettyNumber(accessory.price, { postfix: 'kr' }),
             }))
           : [

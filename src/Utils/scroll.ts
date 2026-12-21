@@ -1,12 +1,9 @@
 import { WAYKE_ECOM_MODAL_ID } from '../App';
 
+/** Scroll the modal's content back to the top. */
 export const scrollTop = () => {
-  const elementScrollDesktop = document.getElementById(WAYKE_ECOM_MODAL_ID);
-  const elementScrollMobile = document.getElementById(`${WAYKE_ECOM_MODAL_ID}-dialog`);
-  if (elementScrollDesktop) {
-    elementScrollDesktop.scrollTop = 0;
-  }
-  if (elementScrollMobile) {
-    elementScrollMobile.scrollTop = 0;
+  const scrollArea = document.getElementById(`${WAYKE_ECOM_MODAL_ID}-scroll`);
+  if (scrollArea) {
+    scrollArea.scrollTop = 0;
   }
 };

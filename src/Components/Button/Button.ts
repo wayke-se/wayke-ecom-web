@@ -44,7 +44,7 @@ class Button extends HtmlNode {
         type="button"
         ${id ? `id="${id}"` : ''}
         title="${title}"
-        ${disabled && `disabled=""`}
+        ${disabled ? `disabled=""` : ''}
         class="waykeecom-button waykeecom-button--full-width waykeecom-button--action"
       >
         <span class="waykeecom-button__content">${title}</span>

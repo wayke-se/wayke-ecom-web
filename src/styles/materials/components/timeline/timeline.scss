@@ -1,3 +1,5 @@
+/// The steps of buying online, on the preview: numbered badges on a line.
+
 @use 'sass:math';
 @use '../../../helpers' as *;
 
@@ -6,9 +8,7 @@
   $badge-size: size(3);
   $badge-final-size: size(1);
   $line-width: 2px;
-  $item-spacing: size(2);
-  $heading-font-size: scss-var(font, size, small);
-  $heading-line-height: scss-var(font, line-height, main);
+  $item-spacing: size(1.5);
 
   list-style: none;
   padding: 0;
@@ -16,60 +16,53 @@
   counter-reset: timeline;
 
   &__item {
+    position: relative;
     display: flex;
-    align-items: stretch;
+    gap: size(1.5);
     counter-increment: timeline;
 
     &:not(:last-child) {
       padding-bottom: $item-spacing;
+
+      // The line down to the next badge
+      &::before {
+        content: '';
+        position: absolute;
+        top: $badge-size;
+        bottom: 0;
+        left: math.div($badge-size - $line-width, 2);
+        width: $line-width;
+        background-color: color(border, main);
+      }
     }
   }
 
   &__stage {
     flex-shrink: 0;
-    position: relative;
-    padding-right: size(1.5);
-
-    #{$root}__item:not(:last-child) & {
-      &::before {
-        content: '';
-        position: absolute;
-        top: calc(#{math.div($badge-size, 2)} + ((#{$badge-size} - #{$heading-font-size} * #{$heading-line-height}) / -2));
-        bottom: calc((#{$item-spacing} + (#{$heading-font-size} * #{$heading-line-height} / 2)) * -1);
-        left: math.div(($badge-size - $line-width), 2);
-        width: $line-width;
-        background-color: color(border, main);
-        z-index: -1;
-      }
-    }
+    width: $badge-size;
   }
 
   &__badge {
-    @include font-bold;
+    @include font-medium;
+    @include text(xs);
 
     display: flex;
     align-items: center;
     justify-content: center;
     width: $badge-size;
     height: $badge-size;
-    margin-top: calc(($badge-size - $heading-font-size * $heading-line-height) / -2);
     border-radius: 50%;
-    background-color: color(primary, alt);
-    color: color(primary, main);
-    font-size: scss-var(font, size, small);
+    background-color: color(bg, alt);
+    color: color(text, strong);
 
     &::before {
       content: counter(timeline);
     }
 
     #{$root}__item--final & {
-      $badge-final-spacing: math.div(($badge-size - $badge-final-size), 2);
-
       width: $badge-final-size;
       height: $badge-final-size;
-      margin-top: calc(($badge-final-size - $heading-font-size * $heading-line-height) / -2);
-      margin-left: $badge-final-spacing;
-      margin-right: $badge-final-spacing;
+      margin: math.div($badge-size - $badge-final-size, 2);
       background-color: color(primary, main);
 
       &::before {
@@ -80,17 +73,20 @@
 
   &__content {
     flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 2px;
   }
 
   &__heading {
     @include font-medium;
-    
-    font-size: $heading-font-size;
-    line-height: $heading-line-height;
+    @include text(sm);
+
+    color: color(text, strong);
   }
 
   &__description {
-    margin-top: size(0.5);
-    font-size: scss-var(font, size, small);
+    @include text(sm);
+
+    color: color(text, alt);
   }
 }

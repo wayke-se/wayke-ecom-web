@@ -105,11 +105,9 @@ class StageCompletedFinancial extends HtmlNode {
             <div class="waykeecom-disclaimer-text">${disclaimerText}</div>
           </div>
         </div>
-        <div class="waykeecom-stack waykeecom-stack--1">
-          <div class="waykeecom-align waykeecom-align--end">
-            <button type="button" title="${i18next.t('stageCompletedFinancial.changeFinancing')}" class="waykeecom-link">${i18next.t('stageCompletedFinancial.changeFinancing')}</button>
+        <div class="waykeecom-stepper__edit">
+            <button type="button" aria-label="${i18next.t('stageCompletedFinancial.changeFinancing')}" class="waykeecom-link">${i18next.t('glossary.change')}</button>
           </div>
-        </div>
       `;
 
       if (decision) {
@@ -137,10 +135,8 @@ class StageCompletedFinancial extends HtmlNode {
       ${
         onEdit
           ? `
-          <div class="waykeecom-stack waykeecom-stack--1">
-            <div class="waykeecom-align waykeecom-align--end">
-              <button type="button" title="${i18next.t('stageCompletedFinancial.changeFinancing')}" class="waykeecom-link">${i18next.t('stageCompletedFinancial.changeFinancing')}</button>
-            </div>
+          <div class="waykeecom-stepper__edit">
+            <button type="button" aria-label="${i18next.t('stageCompletedFinancial.changeFinancing')}" class="waykeecom-link">${i18next.t('glossary.change')}</button>
           </div>
           `
           : ''

@@ -134,15 +134,21 @@ Events that carry `data`:
 
 ⚠️ **We can guarantee to not overwrite any of the host site _CSS_. But it is possible for the host site to overwrite the styling in _Wayke Ecom_. Read how to prevent such overwrites below.**
 
-All _CSS_ class names are prefixed using the namespace `.waykeecom-*`. This will prevent this widget to overwrite any _CSS_ applied to the website on which it is implemented on. However, we can not guarantee other _CSS_ files won't overwrite the _CSS_ in _Wayke Ecom_. This is due to it is impossible to protect against element selectors.
+Everything the widget adds is namespaced so it cannot touch the host page, and scoped so the host page has a hard time touching it:
 
-Reset styles and other necessary _CSS_ targeting elements are selected using a nested selector based of the root element (`#wayke-ecom`) placed inside a `:where()` to prevent higher specificity than class name selectors.
+- Class names, custom properties (`--waykeecom-*`), keyframes and font families (`Wayke Ecom Plus Jakarta Sans`, `Wayke Ecom Geist`) are all prefixed.
+- Custom properties are set on the root element (`.waykeecom-root`), never on `:root`.
+- Every rule is nested under `.waykeecom-root`, so components have a specificity of two classes. Element resets are `.waykeecom-root <element>` and beat any element selector of the host.
+- Inherited text styles (colour, line height, letter spacing, text transform, alignment) are reset on every element, so `div { line-height: 3 }` or `span { color: teal }` on the host has no effect.
+- Sizes are in `px`, so a host that changes the root font size (`html { font-size: 10px }`) does not scale the widget.
 
-> Avoid using element selectors (div, a, span etc.) in you website's _CSS_. It is a good practice to only using classes as selectors. If you experience strange styling in the _Wayke Ecom_ widget, this is probably the case.
+What can still get through: `!important` in the host's _CSS_, and selectors with more than two classes or an id that match our elements.
+
+> Avoid `!important` and broad selectors (`div`, `a`, `span`) in your website's _CSS_. If you see strange styling in the _Wayke Ecom_ widget, that is most likely the cause.
 
 ## Custom CSS
 
-If you want to custommize any _CSS_ we recommend you to include a separate _CSS_ with your styling using our selectors namespaced for higher specificity. I.e., `.you-company-name .waykeecom-[COMPONENT_NAME] { };`.
+If you want to custommize any _CSS_ we recommend you to include a separate _CSS_ with your styling using our selectors namespaced for higher specificity. I.e., `.your-company-name .waykeecom-root .waykeecom-[COMPONENT_NAME] { };`.
 
 The easiest way to add a namespace is to wrap the mounting element (`#wayke-ecom`) with a div having this namespace set following the example below.
 

@@ -1,0 +1,272 @@
+/// The loan step's result, after the design system's SummaryBox and LoanDetails
+/// (web-ui-v2) so the loan reads the same in the buying flow as on wayke.se.
+///
+/// Legal floor (konsumentkreditlagen 2026:1011), not to be styled away:
+/// - the effective rate sits next to the monthly cost in the same size and weight
+/// - the fee and the rate reservation are plain text right under the figures
+/// - the representative example is always shown, rows in their given order
+/// - fine print is never below 12px
+
+@use '../../../helpers' as *;
+
+.#{$namespace}loan-summary {
+  display: grid;
+  gap: size(2);
+  padding: size(2);
+  border: 1px solid transparent; // Shows in forced colours, where the fill does not
+  border-radius: scss-var(border, radius, alt);
+  background-color: color(bg, document);
+
+  @media (width >= 600px) {
+    padding: size(3);
+  }
+
+  &__head {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  &__logo {
+    display: block;
+    width: auto;
+    max-width: size(15);
+    height: size(3);
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  &__caption {
+    @include text(sm);
+
+    margin: 0;
+    color: color(text, alt);
+  }
+
+  &__split {
+    padding-top: size(2);
+    border-top: 1px solid color(border, main);
+  }
+}
+
+.#{$namespace}loan-figures {
+  // Side by side while both fit; stacked, at the same size, when they do not
+  display: flex;
+  flex-wrap: wrap;
+  gap: size(2) size(3);
+  margin: 0;
+
+  // Values line up at the bottom even when one label wraps
+  &__item {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+
+  &__label {
+    @include font-medium;
+    @include text(sm);
+
+    color: color(text, main);
+  }
+
+  // Both figures share this one rule: never style them apart
+  &__value {
+    @include heading(xl);
+
+    margin: size(0.5) 0 0;
+    color: color(text, strong);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.#{$namespace}loan-split {
+  display: grid;
+  gap: size(1.5);
+
+  &__bar {
+    display: flex;
+    gap: 2px;
+    height: size(1);
+    border-radius: scss-var(border, radius, full);
+    overflow: hidden;
+  }
+
+  &__part {
+    flex: 1 1 0;
+    min-width: size(1);
+
+    &--down-payment {
+      background-color: color(border, alt);
+    }
+
+    &--loan {
+      background-color: color(primary, main);
+    }
+  }
+
+  &__legend {
+    display: grid;
+    gap: size(0.5);
+    margin: 0;
+  }
+
+  &__entry {
+    @include text(sm);
+
+    display: flex;
+    justify-content: space-between;
+    gap: size(2);
+  }
+
+  &__key {
+    display: flex;
+    align-items: center;
+    gap: size(1);
+    color: color(text, alt);
+  }
+
+  &__swatch {
+    flex-shrink: 0;
+    width: size(1.25);
+    height: size(1.25);
+    border-radius: 2px;
+
+    &--down-payment {
+      background-color: color(border, alt);
+    }
+
+    &--loan {
+      background-color: color(primary, main);
+    }
+  }
+
+  &__value {
+    @include font-medium;
+
+    margin: 0;
+    color: color(text, strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    &__part,
+    &__swatch {
+      forced-color-adjust: none;
+
+      &--down-payment {
+        background-color: GrayText;
+      }
+
+      &--loan {
+        background-color: CanvasText;
+      }
+    }
+  }
+}
+
+.#{$namespace}loan-example {
+  margin-top: size(3);
+
+  // Never below the 18px it had before the redesign
+  &__heading {
+    @include heading(lg);
+
+    margin: 0 0 size(1);
+    color: color(text, strong);
+  }
+
+  // Legally required rows: labels in full text colour, not the muted secondary one
+  .#{$namespace}key-value-list__key {
+    @include font-medium;
+
+    color: color(text, main);
+  }
+
+  &__fine-print {
+    @include text(xs);
+
+    display: grid;
+    gap: size(1);
+    margin-top: size(2);
+    color: color(text, alt);
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__link {
+    @include text(sm);
+
+    display: inline-block;
+    margin-top: size(2);
+  }
+}
+
+// The text inside a payment option's card
+.#{$namespace}payment-option {
+  &__logo {
+    display: block;
+    width: auto;
+    max-width: 96px;
+    height: size(2.5);
+    margin-top: size(2);
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  // Fine print above the logo: 12px like the card's text before 2026, muted
+  &__text {
+    @include text(xs);
+
+    margin: 0;
+    color: color(text, alt);
+
+    & + & {
+      margin-top: size(0.5);
+    }
+  }
+}
+
+// A term the dealer has locked, in place of its field and slider
+.#{$namespace}locked-term {
+  display: grid;
+  gap: size(0.5);
+  margin: 0;
+  padding: size(1.5) size(2);
+  border: 1px dashed color(input, border);
+  border-radius: scss-var(border, radius, main);
+
+  &__label {
+    @include font-medium;
+    @include text(sm);
+
+    color: color(text, strong);
+  }
+
+  &__value {
+    @include font-bold;
+    @include text(md);
+
+    margin: 0;
+    color: color(text, strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__note {
+    @include text(sm);
+
+    display: flex;
+    align-items: center;
+    gap: size(0.75);
+    margin: 0;
+    color: color(text, alt);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+}

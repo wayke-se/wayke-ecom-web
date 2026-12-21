@@ -14,10 +14,10 @@ import { setTradeIn } from '../../../Redux/action';
 import { WaykeStore } from '../../../Redux/store';
 import Alert from '../../../Templates/Alert';
 import KeyValueListItem from '../../../Templates/KeyValueListItem';
+import Valuation from '../../../Templates/Valuation';
 import { translateTradeInCondition } from '../../../Utils/constants';
 import { convertVehicleLookupResponse } from '../../../Utils/convert';
 import ecomEvent, { EcomEvent, EcomStep, EcomView } from '../../../Utils/ecomEvent';
-import { prettyNumber } from '../../../Utils/format';
 import { validationMethods } from '../../../Utils/validationMethods';
 
 const REGISTRATION_NUMBER_ID = 'trade-in-registrationNumber';
@@ -303,21 +303,8 @@ class PartTradeIn extends HtmlNode {
               <div class="waykeecom-align waykeecom-align--end" id="${CHANGE_BUTTON_NODE}"></div>
             </div>
           </div>
-          <div class="waykeecom-stack waykeecom-stack--3 waykeecom-text waykeecom-text--align-center">
-            <div class="waykeecom-stack waykeecom-stack--1">
-              <div class="waykeecom-text waykeecom-text--tone-alt waykeecom-text--size-small">${i18next.t('tradeIn.estimatedValue')}</div>
-            </div>
-            <div class="waykeecom-stack waykeecom-stack--1">
-              <div class="waykeecom-heading waykeecom-heading--2 waykeecom-no-margin">
-                ${prettyNumber(tradeInVehicle.valuation, { postfix: 'kr' })}
-              </div>
-            </div>
-          </div>
           <div class="waykeecom-stack waykeecom-stack--3">
-            ${Alert({
-              tone: 'info',
-              children: `<span class="waykeecom-text waykeecom-text--font-medium">${i18next.t('tradeIn.infoText')}</span> ${i18next.t('tradeIn.infoDisclaimer')}`,
-            })}
+            ${Valuation(tradeInVehicle.valuation)}
           </div>
           <div class="waykeecom-stack waykeecom-stack--3">
             <div class="waykeecom-stack waykeecom-stack--1" id="${PROCEED_NODE}"></div>

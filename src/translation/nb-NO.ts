@@ -1,5 +1,9 @@
 const nbNO = {
   glossary: {
+    purchaseSteps: 'Kjøpets trinn',
+    opensInNewTab: 'åpnes i ny fane',
+    step: 'Steg {{index}}',
+    completed: 'Fullført',
     change: 'Endre',
     showPrevious: 'Vis forrige',
     showNext: 'Vis neste',
@@ -64,7 +68,7 @@ const nbNO = {
     notAvailable: 'Denne bilen er dessverre ikke lenger tilgjengelig.',
     socialIdNotMatchingError:
       'Personnummeret i første trinn samsvarer ikke med det som er knyttet til BankID',
-    confirmConditionsTitle: 'Jeg godkjenner {{link}}.',
+    confirmConditionsTitle: 'Jeg godkjenner {{link}}',
     insuranceText: 'og har tatt del av informasjonen om forsikringsformidling',
     reserveButton: 'Reserver bilen',
     policyText: 'Dine personopplysninger behandles og lagres i samsvar med vår {{link}}.',
@@ -277,6 +281,7 @@ const nbNO = {
     financialEdit: 'Rediger finansiering',
   },
   loan: {
+    lockedByDealer: 'Låst av forhandleren',
     title: 'Billån',
     description: 'Finansier bilen med billån via {{name}}.',
     creditScoringInfo:
@@ -292,6 +297,9 @@ const nbNO = {
     proceedButton: 'Gå videre',
   },
   loanDetails: {
+    summaryLabel: 'Ditt lån hos {{name}}',
+    downPaymentShare: 'Kontantinnsats ({{percent}} %)',
+    loanShare: 'Lån ({{percent}} %)',
     disclaimerText: 'Den renten du får settes ved kontraktsignering.',
     showDetails: 'Vis detaljer',
     details: 'Detaljer',
@@ -467,6 +475,7 @@ const nbNO = {
     changeButtonTitle: 'Endre forsikring',
   },
   tradeIn: {
+    changeAriaLabel: 'Endre innbyttebil',
     title: 'Innbyttebil',
     mileage: 'Kjørelengde',
     description: 'Beskrivelse',

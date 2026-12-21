@@ -27,36 +27,23 @@ class LoanDetailsDetailed extends HtmlNode {
   render() {
     const { example, publicUrl, loanOrgName } = this.props;
     this.node.innerHTML = `
-      <div class="waykeecom-stack waykeecom-stack--2">
-        <h4 class="waykeecom-heading waykeecom-heading--4">${i18next.t('creditTerms.representativeExample')}</h4>
-      </div>
-      <div class="waykeecom-stack waykeecom-stack--2">
-        <ul class="waykeecom-key-value-list">
-          ${example.map((row) => KeyValueListItem(row)).join('')}
-        </ul>
-      </div>
-      <div class="waykeecom-stack waykeecom-stack--2">
-        <div class="waykeecom-disclaimer-text">
-          <div class="waykeecom-content waykeecom-content--inherit-size">
-            <p class="waykeecom-content__p">${i18next.t('loanDetails.disclaimerText1')}</p>
-            <p class="waykeecom-content__p">${i18next.t('loanDetails.disclaimerText2')}</p>
-          </div>
-        </div>
+      <h4 class="waykeecom-loan-example__heading" id="waykeecom-loan-representative-example">${i18next.t('creditTerms.representativeExample')}</h4>
+      <ul class="waykeecom-key-value-list waykeecom-key-value-list--columns" aria-labelledby="waykeecom-loan-representative-example">
+        ${example.map((row) => KeyValueListItem(row)).join('')}
+      </ul>
+      <div class="waykeecom-loan-example__fine-print">
+        <p>${i18next.t('loanDetails.disclaimerText1')}</p>
+        <p>${i18next.t('loanDetails.disclaimerText2')}</p>
       </div>
       ${
         publicUrl
           ? `
-            <div class="waykeecom-stack waykeecom-stack--2">
-              <a
-                href="${publicUrl}"
-                title="${i18next.t('loanDetails.moreInfo', { loanOrgName })}"
-                rel="noopener noreferrer"
-                target="_blank"
-                class="waykeecom-link"
-              >
-                ${i18next.t('loanDetails.moreInfo', { loanOrgName })}
-              </a>
-            </div>
+            <a
+              href="${publicUrl}"
+              rel="noopener noreferrer"
+              target="_blank"
+              class="waykeecom-link waykeecom-loan-example__link"
+            >${i18next.t('loanDetails.moreInfo', { loanOrgName })}<span class="waykeecom-sr-only"> (${i18next.t('glossary.opensInNewTab')})</span></a>
           `
           : ''
       }

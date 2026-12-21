@@ -105,6 +105,7 @@ class GridItem extends HtmlNode {
 
     new ButtonAddRemove(this.node.querySelector(`#${addRemoveButtonNodeId}`), {
       selected,
+      fullSize: true,
       onClick: () => onClick(),
     });
   }

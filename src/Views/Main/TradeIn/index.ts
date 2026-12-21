@@ -1,18 +1,16 @@
 import i18next from '@i18n';
 import { MarketCode } from '../../../@types/MarketCode';
 import ButtonArrowRight from '../../../Components/Button/ButtonArrowRight';
-import ButtonAsLink from '../../../Components/Button/ButtonAsLink';
 import ButtonSkip from '../../../Components/Button/ButtonSkip';
 import HtmlNode from '../../../Components/Extension/HtmlNode';
 import { goTo, initTradeIn, setTradeIn } from '../../../Redux/action';
 import { WaykeStore } from '../../../Redux/store';
 import watch from '../../../Redux/watch';
-import Alert from '../../../Templates/Alert';
 import KeyValueListItem from '../../../Templates/KeyValueListItem';
 import ListItem from '../../../Templates/ListItem';
+import Valuation from '../../../Templates/Valuation';
 import { translateTradeInCondition } from '../../../Utils/constants';
 import ecomEvent, { EcomEvent, EcomStep, EcomView } from '../../../Utils/ecomEvent';
-import { prettyNumber } from '../../../Utils/format';
 import PartTradeIn from './PartTradeIn';
 
 const TRADE_IN_YES = 'button-trade-in-yes';
@@ -22,7 +20,6 @@ const TRADE_IN_NO = 'button-trade-in-no';
 const TRADE_IN_NO_NODE = `${TRADE_IN_NO}-node`;
 
 const CHANGE_BUTTON = 'button-trade-in-change';
-const CHANGE_BUTTON_NODE = `${CHANGE_BUTTON}-node`;
 
 interface TradeInProps {
   readonly store: WaykeStore;
@@ -126,34 +123,16 @@ class TradeIn extends HtmlNode {
             </div>
             ${
               !state.createdOrderId
-                ? `
-                  <div class="waykeecom-stack waykeecom-stack--1">
-                    <div class="waykeecom-align waykeecom-align--end" id="${CHANGE_BUTTON_NODE}"></div>
-                  </div>
-                `
+                ? `<div class="waykeecom-stepper__edit">
+                    <button type="button" id="${CHANGE_BUTTON}" aria-label="${i18next.t('tradeIn.changeAriaLabel')}" class="waykeecom-link">${i18next.t('glossary.change')}</button>
+                  </div>`
                 : ''
             }
           </div>
           <div class="waykeecom-stack waykeecom-stack--3">
-            <div class="waykeecom-shadow-box">
-              <div class="waykeecom-stack waykeecom-stack--2">
-                <ul class="waykeecom-key-value-list waykeecom-key-value-list--large-value">
-                  ${KeyValueListItem({
-                    key: i18next.t('tradeIn.estimatedValue'),
-                    value: `~ ${prettyNumber(state.tradeInVehicle.valuation, { postfix: 'kr' })}`,
-                  })}
-                </ul>
-              </div>
-              <div class="waykeecom-stack waykeecom-stack--2">
-               ${Alert({
-                 tone: 'info',
-                 children: `<span class="waykeecom-text waykeecom-text--font-medium">${i18next.t('tradeIn.infoText')}</span> ${i18next.t('tradeIn.infoDisclaimer')}`,
-               })}
-              </div>
-            </div>
+            ${Valuation(state.tradeInVehicle.valuation)}
           </div>
         `;
-        part.querySelector(`#${CHANGE_BUTTON}`)?.addEventListener('click', () => this.onEdit());
       } else {
         keyValueItemsUpper.push({
           key: i18next.t('tradeIn.title'),
@@ -167,22 +146,14 @@ class TradeIn extends HtmlNode {
           </div>
           ${
             !state.createdOrderId
-              ? `
-                <div class="waykeecom-stack waykeecom-stack--1">
-                  <div class="waykeecom-align waykeecom-align--end" id="${CHANGE_BUTTON_NODE}"></div>
-                </div>
-              `
+              ? `<div class="waykeecom-stepper__edit">
+                    <button type="button" id="${CHANGE_BUTTON}" aria-label="${i18next.t('tradeIn.changeAriaLabel')}" class="waykeecom-link">${i18next.t('glossary.change')}</button>
+                  </div>`
               : ''
           }
         `;
       }
-      if (!state.createdOrderId) {
-        new ButtonAsLink(part.querySelector(`#${CHANGE_BUTTON_NODE}`), {
-          id: CHANGE_BUTTON,
-          title: i18next.t('tradeIn.changeButtonTitle'),
-          onClick: () => this.onEdit(),
-        });
-      }
+      part.querySelector(`#${CHANGE_BUTTON}`)?.addEventListener('click', () => this.onEdit());
     } else if (state.navigation.stage === index) {
       if (state.wantTradeIn && state.tradeIn) {
         new PartTradeIn(part, { store, lastStage, marketCode: this.props.marketCode });
