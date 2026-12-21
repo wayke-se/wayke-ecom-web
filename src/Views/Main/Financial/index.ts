@@ -11,7 +11,7 @@ import ListItem from '../../../Templates/ListItem';
 import { waykeImage } from '../../../Utils/cdn';
 import { Image } from '../../../Utils/constants';
 import ecomEvent, { EcomEvent, EcomStep, EcomView } from '../../../Utils/ecomEvent';
-import { formatShortDescription, prettyNumber } from '../../../Utils/format';
+import { formatShortDescription, prettyNumber, prettyRate } from '../../../Utils/format';
 import { DISCLAIMER_WRAPPER_NODE } from './CreditAssessment';
 import Loan from './Loan';
 import StageCompletedFinancial from './StageCompletedFinancial';
@@ -205,7 +205,8 @@ class Financial extends HtmlNode {
       loans.forEach((loan, index) => {
         const loanPrice = loan.price;
         const duration = loan.loanDetails?.durationSpec.default;
-        const interest = loan.loanDetails?.interests.interest || NaN;
+        const interest = loan.loanDetails?.interests.interest;
+        const effectiveInterest = loan.loanDetails?.interests.effectiveInterest;
         const getCreditAmount = loan.loanDetails?.creditAmount || NaN;
         const shouldUseCreditScoring = loan.loanDetails?.shouldUseCreditScoring;
 
@@ -232,7 +233,7 @@ class Financial extends HtmlNode {
                     : ''
                 }
                   <li class="waykeecom-content__li">${i18next.t('financial.paymentAtContract', { contactName: contactInformation?.name })}</li>
-                  <li class="waykeecom-content__li">${i18next.t('financial.calculatedOn', { creditAmount: prettyNumber(getCreditAmount, { postfix: 'kr' }), duration, interest: prettyNumber(interest * 100, { decimals: 2 }) })}</li>
+                  <li class="waykeecom-content__li">${i18next.t('financial.calculatedOn', { creditAmount: prettyNumber(getCreditAmount, { postfix: 'kr' }), duration, interest: prettyRate(interest) })}</li>
                 </ul>
               </div>
             </div>
@@ -247,9 +248,17 @@ class Financial extends HtmlNode {
             }
           </div>
           `,
+          // The effective rate as prominent as the monthly cost (2026:1011).
           meta: `<div class="waykeecom-text waykeecom-text--font-bold">${prettyNumber(loanPrice, {
             postfix: loan.unit,
-          })}</div>`,
+          })}</div>${
+            effectiveInterest !== undefined
+              ? `<div class="waykeecom-text waykeecom-text--font-bold">${i18next.t(
+                  'financial.effectiveInterestShort',
+                  { effectiveInterest: prettyRate(effectiveInterest) }
+                )}</div>`
+              : ''
+          }`,
         });
       });
 

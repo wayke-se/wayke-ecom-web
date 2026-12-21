@@ -53,6 +53,7 @@ export {
 } from './orders/types';
 export {
   IPaymentCosts,
+  IPaymentCreditTerms,
   IPaymentFees,
   IPaymentInterests,
   IPaymentLookupRequest,

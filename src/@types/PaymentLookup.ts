@@ -1,4 +1,10 @@
-import { IPaymentCosts, IPaymentFees, IPaymentInterests, IPaymentRangeSpec } from '../sdk';
+import {
+  IPaymentCosts,
+  IPaymentCreditTerms,
+  IPaymentFees,
+  IPaymentInterests,
+  IPaymentRangeSpec,
+} from '../sdk';
 
 /**
  * A range the customer may adjust. `fixed` is set by commerce when the dealer's financing
@@ -25,4 +31,5 @@ export interface PaymentLookup {
   privacyPolicyUrl: string | undefined;
   moneyLaunderingInformationURL: string | undefined;
   financialOptionId: string | undefined;
+  creditTerms: IPaymentCreditTerms;
 }

@@ -1,11 +1,22 @@
 import {
+  CreditIntermediaryRole,
+  InterestType,
   IPaymentCosts,
+  IPaymentCreditTerms,
   IPaymentFees,
   IPaymentInterests,
   IPaymentLookupResponse,
   IPaymentLookupResponseData,
   IPaymentRangeSpec,
 } from './types';
+
+const orUndefined = <T>(value: T | null | undefined) => value ?? undefined;
+
+/** An enum name from the API (Variable) as the value it means (VARIABLE), or undefined. */
+const toEnum = <T extends string>(value: string | null | undefined, allowed: readonly T[]) => {
+  const upper = value?.toUpperCase();
+  return allowed.find((x) => x === upper);
+};
 
 export class PaymentLookupResponse implements IPaymentLookupResponse {
   private response: IPaymentLookupResponseData;
@@ -97,5 +108,19 @@ export class PaymentLookupResponse implements IPaymentLookupResponse {
 
   public getFinancialOptionId() {
     return this.response.financialOptionId;
+  }
+
+  public getCreditTerms(): IPaymentCreditTerms {
+    const r = this.response;
+    return {
+      totalAmountToPay: orUndefined(r.totalAmountToPay),
+      numberOfInstallments: orUndefined(r.numberOfInstallments),
+      finalPayment: orUndefined(r.finalPayment),
+      registrationFee: orUndefined(r.registrationFee),
+      totalVehicleCost: orUndefined(r.totalVehicleCost),
+      financialInstitution: orUndefined(r.financialInstitution),
+      interestType: toEnum<InterestType>(r.interestType, ['FIXED', 'VARIABLE']),
+      intermediaryRole: toEnum<CreditIntermediaryRole>(r.intermediaryRole, ['TIED', 'INDEPENDENT']),
+    };
   }
 }

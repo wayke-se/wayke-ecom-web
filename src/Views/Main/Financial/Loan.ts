@@ -188,6 +188,7 @@ class Loan extends HtmlNode {
     this.contexts.loanDetails?.update({
       loan: this.props.loan,
       paymentLookupResponse: this.paymentLookupResponse,
+      sellerName: this.props.store.getState().order?.contactInformation?.name,
     });
   }
 
@@ -306,6 +307,7 @@ class Loan extends HtmlNode {
       {
         loan,
         paymentLookupResponse: this.paymentLookupResponse,
+        sellerName: name,
       }
     );
 

@@ -25,6 +25,7 @@ export const convertPaymentLookupResponse = (plr: PaymentLookupResponse): Paymen
     privacyPolicyUrl: plr.getPrivacyPolicyUrl(),
     moneyLaunderingInformationURL: plr.getMoneyLaunderingInformationURL(),
     financialOptionId: plr.getFinancialOptionId(),
+    creditTerms: plr.getCreditTerms(),
   };
   return response;
 };

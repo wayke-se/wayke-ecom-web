@@ -1,12 +1,14 @@
 import i18next from '@i18n';
 import HtmlNode from '../../../Components/Extension/HtmlNode';
 import KeyValueListItem from '../../../Templates/KeyValueListItem';
-import { prettyNumber } from '../../../Utils/format';
+import { prettyNumber, prettyRate } from '../../../Utils/format';
 
 interface LoanDetailsMonthlyCostProps {
   monthlyCost: number;
+  effectiveInterest: number;
 }
 
+/** The monthly cost and the effective rate at the same size (2026:1011). */
 class LoanDetailsMonthlyCost extends HtmlNode {
   private props: LoanDetailsMonthlyCostProps;
 
@@ -23,7 +25,7 @@ class LoanDetailsMonthlyCost extends HtmlNode {
   }
 
   render() {
-    const { monthlyCost } = this.props;
+    const { monthlyCost, effectiveInterest } = this.props;
     this.node.innerHTML = `
       <ul class="waykeecom-key-value-list waykeecom-key-value-list--large-value">
         ${KeyValueListItem({
@@ -31,6 +33,10 @@ class LoanDetailsMonthlyCost extends HtmlNode {
           value: prettyNumber(monthlyCost, {
             postfix: i18next.t('loanDetailsMonthlyCost.perMonth'),
           }),
+        })}
+        ${KeyValueListItem({
+          key: i18next.t('creditTerms.effectiveInterest'),
+          value: prettyRate(effectiveInterest),
         })}
       </ul>
     `;

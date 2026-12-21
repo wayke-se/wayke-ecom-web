@@ -249,4 +249,41 @@ describe('PaymentLookupResponse', () => {
       });
     });
   });
+
+  describe(':getCreditTerms()', () => {
+    it('maps the API enum names and nulls', () => {
+      const response = fixture('IPaymentLookupResponse', {
+        totalAmountToPay: 142025,
+        numberOfInstallments: 36,
+        finalPayment: 75000,
+        registrationFee: null,
+        totalVehicleCost: 172025,
+        financialInstitution: 'DNB',
+        interestType: 'Variable',
+        intermediaryRole: 'Tied',
+      });
+
+      expect(new PaymentLookupResponse(response).getCreditTerms()).toEqual({
+        totalAmountToPay: 142025,
+        numberOfInstallments: 36,
+        finalPayment: 75000,
+        registrationFee: undefined,
+        totalVehicleCost: 172025,
+        financialInstitution: 'DNB',
+        interestType: 'VARIABLE',
+        intermediaryRole: 'TIED',
+      });
+    });
+
+    it('leaves an unknown or missing enum undefined', () => {
+      const response = fixture('IPaymentLookupResponse', {
+        interestType: 'Something',
+        intermediaryRole: undefined,
+      });
+      const terms = new PaymentLookupResponse(response).getCreditTerms();
+
+      expect(terms.interestType).toBeUndefined();
+      expect(terms.intermediaryRole).toBeUndefined();
+    });
+  });
 });

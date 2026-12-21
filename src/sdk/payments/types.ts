@@ -30,6 +30,21 @@ export interface IPaymentRangeSpec {
   current: number;
 }
 
+export type InterestType = 'FIXED' | 'VARIABLE';
+export type CreditIntermediaryRole = 'TIED' | 'INDEPENDENT';
+
+/** What the consumer credit law (2026:1011) wants shown in a representative example. */
+export interface IPaymentCreditTerms {
+  totalAmountToPay: number | undefined;
+  numberOfInstallments: number | undefined;
+  finalPayment: number | undefined;
+  registrationFee: number | undefined;
+  totalVehicleCost: number | undefined;
+  financialInstitution: string | undefined;
+  interestType: InterestType | undefined;
+  intermediaryRole: CreditIntermediaryRole | undefined;
+}
+
 export interface IPaymentLookupResponse {
   getCosts(): IPaymentCosts;
   getFees(): IPaymentFees;
@@ -49,6 +64,7 @@ export interface IPaymentLookupResponse {
   getMoneyLaunderingInformationURL(): string | undefined;
   hasFinancialOptionId(): boolean;
   getFinancialOptionId(): string | undefined;
+  getCreditTerms(): IPaymentCreditTerms;
 }
 
 export interface IPaymentLookupResponseData {
@@ -70,4 +86,13 @@ export interface IPaymentLookupResponseData {
   privacyPolicyUrl?: string;
   moneyLaunderingInformationUrl?: string;
   financialOptionId?: string;
+  totalAmountToPay?: number | null;
+  numberOfInstallments?: number | null;
+  finalPayment?: number | null;
+  registrationFee?: number | null;
+  totalVehicleCost?: number | null;
+  financialInstitution?: string | null;
+  /** Commerce's REST API sends the enum names: Fixed, Variable, Tied, Independent. */
+  interestType?: string | null;
+  intermediaryRole?: string | null;
 }

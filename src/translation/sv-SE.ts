@@ -262,7 +262,8 @@ const svSE = {
     loanApplicationOnline: 'Låneansökan online med BankID',
     loanApplicationResponse: ' – svar direkt!',
     paymentAtContract: 'Betalning sker hos {{contactName}} vid kontraktskrivning.',
-    calculatedOn: 'Beräknat på {{creditAmount}} kr, {{duration}} mån, {{interest}}% ränta.',
+    calculatedOn: 'Beräknat på {{creditAmount}}, {{duration}} mån, {{interest}} ränta.',
+    effectiveInterestShort: 'eff. ränta {{effectiveInterest}}',
     from: 'Från',
     proceed: 'Gå vidare',
     privateLeasing: 'Privatleasing',
@@ -294,8 +295,7 @@ const svSE = {
     proceedButton: 'Gå vidare',
   },
   loanDetails: {
-    disclaimerText:
-      '*Beräknat på {{interest}} % ränta (effektivt {{effectiveInterest}} %). Den ränta du får sätts vid avtalskrivning.',
+    disclaimerText: 'Den ränta du får sätts vid avtalskrivning.',
     showDetails: 'Visa detaljer',
     details: 'Detaljer',
     repaymentPeriod: 'Avbetalningsperoid',
@@ -306,7 +306,7 @@ const svSE = {
     administrationFee: 'Administrativa kostnader',
     totalCreditCost: 'Total kreditkostnad',
     disclaimerText1:
-      '*Det här är inte den slutgiltiga offerten. Räntan kan komma att ändras ifall det sker justeringar i initial amorteringsplan, tillägg i utrustning eller andra ändringar som påverkar det initiala prisförslaget.',
+      'Det här är inte den slutgiltiga offerten. Räntan kan komma att ändras ifall det sker justeringar i initial amorteringsplan, tillägg i utrustning eller andra ändringar som påverkar det initiala prisförslaget.',
     disclaimerText2:
       'Om marknadsräntan förändras kan månadskostnaden komma att ändras i motsvarande mån. Månadskostnaden kan också komma att påverkas utifrån den kreditriskbedömning som görs efter en kreditupplysning.',
     moreInfo: 'Mer information om {{loanOrgName}}',
@@ -322,14 +322,42 @@ const svSE = {
     administrationFee: 'Administrativa kostnader',
     totalCreditCost: 'Total kreditkostnad',
     disclaimerText1:
-      '*Det här är inte den slutgiltiga offerten. Räntan kan komma att ändras ifall det sker justeringar i initial amorteringsplan, tillägg i utrustning eller andra ändringar som påverkar det initiala prisförslaget.',
+      'Det här är inte den slutgiltiga offerten. Räntan kan komma att ändras ifall det sker justeringar i initial amorteringsplan, tillägg i utrustning eller andra ändringar som påverkar det initiala prisförslaget.',
     disclaimerText2:
       'Om marknadsräntan förändras kan månadskostnaden komma att ändras i motsvarande mån. Månadskostnaden kan också komma att påverkas utifrån den kreditriskbedömning som görs efter en kreditupplysning.',
     moreInfo: 'Mer information om {{loanOrgName}}',
   },
+  creditTerms: {
+    effectiveInterest: 'Effektiv ränta',
+    feeIncluded: 'inkl. administrativ avgift {{fee}}',
+    interestCaption: 'ränta {{interest}}',
+    representativeExample: 'Representativt exempel',
+    cashPrice: 'Kontantpris',
+    downPayment: 'Kontantinsats',
+    loanAmount: 'Lånebelopp',
+    interest: 'Ränta',
+    repaymentPeriod: 'Avbetalningstid',
+    months: 'mån',
+    instalments: 'Delbetalningar',
+    finalPayment: 'Slutbetalning (restskuld {{percent}} %)',
+    setupFee: 'Uppläggningskostnad',
+    registrationFee: 'Tinglysningsavgift',
+    administrationFee: 'Administrativa avgifter',
+    perMonth: 'kr/mån',
+    totalCreditCost: 'Total kreditkostnad',
+    totalAmountToPay: 'Totalt belopp att betala',
+    totalCost: 'Total kostnad',
+    creditor: 'Kreditgivare',
+    creditIntermediary: 'Kreditförmedlare',
+    interestType: { FIXED: 'fast', VARIABLE: 'rörlig' },
+    intermediary: {
+      TIED: '{{seller}}, bunden kreditförmedlare (förmedlar bara {{institution}})',
+      INDEPENDENT: '{{seller}}, oberoende kreditförmedlare',
+    },
+  },
   loanDetailsMonthlyCost: {
     monthlyCost: 'Månadskostnad för lånet',
-    perMonth: 'kr/mån*',
+    perMonth: 'kr/mån',
   },
   stageCompletedFinancial: {
     downPayment: 'Kontantinsats',
@@ -337,8 +365,7 @@ const svSE = {
     repaymentPeriod: 'Avbetalningsperoid',
     months: 'mån',
     monthlyCost: 'Månadskostnad för lånet',
-    disclaimerText:
-      '*Beräknat på {{interest}} % ränta (effektivt {{effectiveInterest}} %). Den ränta du får sätts vid avtalskrivning.',
+    disclaimerText: 'Den ränta du får sätts vid avtalskrivning.',
     orderAlmostReady: 'Ordern är snart klar, här ser du ditt lånebesked:',
     changeFinancing: 'Ändra finansiering',
     financing: 'Finansiering',

@@ -4,7 +4,7 @@ import { WaykeStore } from '../../Redux/store';
 import { PaymentType } from '../../sdk';
 import ItemTileLarge from '../../Templates/ItemTileLarge';
 import KeyValueListItem from '../../Templates/KeyValueListItem';
-import { prettyNumber } from '../../Utils/format';
+import { prettyNumber, prettyRate } from '../../Utils/format';
 import { extractPaymentType, findSelectedLoan } from '../Main/Financial/utils';
 
 interface OrderProps {
@@ -54,6 +54,10 @@ class Order extends StackNode {
                             value: prettyNumber(paymentLookupResponse.costs.monthlyCost, {
                               postfix: i18next.t('summary.perMonth'),
                             }),
+                          }) +
+                          KeyValueListItem({
+                            key: i18next.t('creditTerms.effectiveInterest'),
+                            value: prettyRate(paymentLookupResponse.interests.effectiveInterest),
                           })
                         : ``
                     }
