@@ -137,6 +137,24 @@ class InputRange extends HtmlNode {
     }
   }
 
+  // Enter commits the value, exactly like leaving the field. It must not reach
+  // submitOnEnter: that would press the step's button before the recalculation.
+  onEnter(e: KeyboardEvent) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    this.onChange(e);
+    this.focusedId = this.props.id;
+    (e.currentTarget as HTMLInputElement).blur();
+
+    // Nothing to wait for, e.g. a value out of range: move on to the slider right away
+    if (!this.isDisabled) {
+      this.focusedId = undefined;
+      this.node.querySelector<HTMLElement>(`[id="${this.props.id}"]`)?.focus();
+    }
+  }
+
   onFocus(e: Event) {
     const currentTarget = e.currentTarget as HTMLInputElement;
     currentTarget.value = this.value.toString();
@@ -239,10 +257,11 @@ class InputRange extends HtmlNode {
         this.updateRangeSliderColor(this.contexts.rangeSlider);
       }
 
-      const inputField = this.node.querySelector(`#${id}-input`);
+      const inputField = this.node.querySelector<HTMLInputElement>(`#${id}-input`);
       if (inputField) {
         inputField.addEventListener('change', (e) => this.onChange(e));
         inputField.addEventListener('blur', (e) => this.onBlur(e));
+        inputField.addEventListener('keydown', (e) => this.onEnter(e));
       }
     }
   }

@@ -24,7 +24,7 @@ Vanilla TypeScript + SCSS widget (a modal) that also runs embedded on dealers' o
 
 - The header is fixed; only `.waykeecom-modal__scroll` (body + footer) scrolls. Scroll to top via `Utils/scroll.ts`.
 - `Modal.render()` runs again on re-render and reuses nodes by id: create children with `HtmlNode` + `id`, never `document.createElement`, and guard listeners on the modal node (see `submitOnEnter`, `trapFocus`) or they stack up.
-- Enter in a text field clicks the nearest enabled `.waykeecom-button--action` (`Utils/submitOnEnter.ts`).
+- Enter in a text field clicks the nearest enabled `.waykeecom-button--action` (`Utils/submitOnEnter.ts`). Exception: in `InputRange`'s number field Enter only commits the value and recalculates; proceeding there would show the loan with the old terms.
 
 ## Checks
 
