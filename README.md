@@ -160,6 +160,36 @@ The easiest way to add a namespace is to wrap the mounting element (`#wayke-ecom
 
 > **Important:** We can not guarantee our class names will stay the same or behave the same as they do at a specific time. Please understand that you may have to change the _CSS_ continuously if you decide to add custom styling.
 
+### Custom colors
+
+The colors are _CSS_ custom properties. Set your own in a stylesheet that is loaded **after** the one from _Wayke Ecom_, with the mounting element wrapped as above:
+
+```css
+.your-company-name .waykeecom-root {
+  --waykeecom-color-fill-brand: #ff5a1c;
+  --waykeecom-color-fill-brand-hover: #e04a10;
+  --waykeecom-color-link: #ff5a1c;
+  --waykeecom-color-link-hover: #e04a10;
+}
+```
+
+The hover colors have their own names, so set them together with the main color.
+
+**The names changed in 2.2.0.** The old ones, with two hyphens after `waykeecom`, no longer have any effect. The design is also new, so a color is not used in exactly the same places as before:
+
+| Before 2.2.0 | From 2.2.0 | Used for |
+| --- | --- | --- |
+| `--waykeecom--color-action-main` | `--waykeecom-color-fill-brand` | The main button of each step |
+| | `--waykeecom-color-fill-brand-hover` | The main button on hover |
+| `--waykeecom--color-action-alt` | `--waykeecom-color-fill-brand-secondary` | The light button |
+| | `--waykeecom-color-fill-brand-secondary-hover` | The light button on hover |
+| | `--waykeecom-color-text-on-fill-brand-secondary` | The text on the light button |
+| `--waykeecom--color-primary-main` | `--waykeecom-color-fill` | Sliders, selected options, step numbers and other buttons |
+| | `--waykeecom-color-fill-hover` | Other buttons on hover |
+| `--waykeecom--color-primary-alt` | `--waykeecom-color-surface-tertiary` | Light panels |
+| `--waykeecom--color-link-main` | `--waykeecom-color-link` | Links |
+| | `--waykeecom-color-link-hover` | Links on hover |
+
 ## Headings
 
 To prevent multiple `h1` on your website, _Wayke Ecom_ does not include a `h1` as root heading level. Instead the headings starts from h2.
