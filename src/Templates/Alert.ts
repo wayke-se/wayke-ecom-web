@@ -1,3 +1,5 @@
+import Icon, { IconName } from './Icon';
+
 type Tones = 'success' | 'warning' | 'error' | 'info';
 
 interface AlertProps {
@@ -6,20 +8,17 @@ interface AlertProps {
   polite?: boolean;
 }
 
+const ICONS: Record<Tones, IconName> = {
+  info: 'info',
+  success: 'circle-check',
+  warning: 'triangle-alert',
+  error: 'circle-alert',
+};
+
+/** An inline message: an icon and the text in the tone's colour, no box. */
 const Alert = ({ tone, children, polite }: AlertProps) => `
   <div class="waykeecom-alert ${tone ? `waykeecom-alert--${tone}` : ''}" role="${polite ? 'status' : 'alert'}" ${polite ? 'aria-live="polite"' : ''}>
-    <div class="waykeecom-alert__icon">
-      <div class="waykeecom-alert__icon-badge">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 16 16"
-          class="waykeecom-icon"
-          data-icon="Info"
-        >
-          <path d="M7 6h2v8H7V6zm0-4v2h2V2H7z" />
-        </svg>
-      </div>
-    </div>
+    <div class="waykeecom-alert__icon">${Icon(ICONS[tone || 'info'], { size: 16 })}</div>
     <div class="waykeecom-alert__content">
      ${children}
     </div>

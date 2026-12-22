@@ -1,0 +1,49 @@
+/// The trade-in's estimated value: the same soft panel as the loan summary,
+/// the figure large, and what it means in small print under it.
+
+@use '../../../helpers' as *;
+
+.#{$namespace}valuation {
+  padding: size(2);
+  border: 1px solid transparent; // Shows in forced colours, where the fill does not
+  border-radius: scss-var(border, radius, alt);
+  background-color: color(bg, document);
+
+  @media (width >= 600px) {
+    padding: size(3);
+  }
+
+  &__figure {
+    margin: 0;
+  }
+
+  &__label {
+    @include font-medium;
+    @include text(sm);
+
+    color: color(text, alt);
+  }
+
+  &__value {
+    @include heading(xl);
+
+    margin: 0;
+    color: color(text, strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__note {
+    @include text(xs);
+
+    margin: size(1.5) 0 0;
+    padding-top: size(1.5);
+    border-top: 1px solid color(border, main);
+    color: color(text, alt);
+
+    strong {
+      @include font-medium;
+
+      color: color(text, main);
+    }
+  }
+}

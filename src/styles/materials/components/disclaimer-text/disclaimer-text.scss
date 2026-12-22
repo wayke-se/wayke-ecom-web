@@ -1,6 +1,9 @@
+/// Fine print: the smallest step of the type scale, never smaller.
+
 @use '../../../helpers' as *;
 
 .#{$namespace}disclaimer-text {
-  font-size: scss-var(font, size, xsmall);
+  @include text(xs);
+
   color: color(text, alt);
 }

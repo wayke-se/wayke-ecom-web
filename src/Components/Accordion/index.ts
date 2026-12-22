@@ -1,3 +1,4 @@
+import Icon from '../../Templates/Icon';
 import HtmlNode from '../Extension/HtmlNode';
 
 interface AccordionProps {
@@ -30,14 +31,7 @@ class Accordion extends HtmlNode {
       <label class="waykeecom-accordion__header" for="${this.props.id}">
         <div class="waykeecom-accordion__header-title">${title}</div>
         <div class="waykeecom-accordion__header-icon" aria-hidden="true">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 16 16"
-            class="waykeecom-icon"
-            data-icon="Chevron down"
-          >
-            <path d="M6.7 11.4 0 4.6l1.3-1.4L8 10.1l6.7-6.9L16 4.6l-6.7 6.9L8 12.8l-1.3-1.4z" />
-          </svg>
+          ${Icon('chevron-down')}
         </div>
       </label>
       <div class="waykeecom-accordion__body">${description}</div>

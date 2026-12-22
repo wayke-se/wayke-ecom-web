@@ -1,49 +1,130 @@
-/// This file contains font settings and mixins to use these fonts
+/// Fonts and type scale, after the Wayke design system (web-ui-v2).
+///
+/// Wayke sets everything in Plus Jakarta Sans, Drive in Geist; the family is
+/// swapped through --waykeecom-font-family on the root (custom-properties).
+/// Family names are prefixed so a host page's own font of the same name never
+/// stands in for ours.
+///
+/// Type rules (one scale, used everywhere):
+/// - Body text: text(md) 16/24, regular.
+/// - Secondary and helper text, table rows: text(sm) 14/20.
+/// - Fine print (disclaimers, footnotes): text(xs) 12/16, never smaller.
+/// - Labels and keys: text(sm) + font-medium (semibold).
+/// - Amounts that decide a choice (price, monthly cost, effective rate):
+///   heading(xl) 20/24 → 24/32 from md; both loan figures always share a size.
+/// - Headings: heading(lg) for a step, heading(md) for a section in a step.
 
+@use 'sass:list';
 @use 'sass:map';
+@use '../variable/namespace' as *;
 
-// Define fonts in this map
-$fonts: (
-  light: (
-    name: 'Wayke Ecom Styrene A Light',
-    file: 'StyreneA-Light-Web',
-    weight: 300,
+$font-faces: (
+  jakarta: (
+    name: 'Wayke Ecom Plus Jakarta Sans',
+    files: (
+      400: 'PlusJakartaSans-Regular.woff2',
+      600: 'PlusJakartaSans-SemiBold.woff2',
+      800: 'PlusJakartaSans-ExtraBold.woff2',
+    ),
   ),
-  regular: (
-    name: 'Wayke Ecom Styrene A Regular',
-    file: 'StyreneA-Regular-Web',
-    weight: 400,
-  ),
-  medium: (
-    name: 'Wayke Ecom Styrene A Medium',
-    file: 'StyreneA-Medium-Web',
-    weight: 500,
-  ),
-  bold: (
-    name: 'Wayke Ecom Styrene A Bold',
-    file: 'StyreneA-Bold-Web',
-    weight: 700,
+  geist: (
+    name: 'Wayke Ecom Geist',
+    // One variable file covers every weight
+    files: (
+      '400 800': 'GeistVF.woff',
+    ),
   ),
 );
 
-// Mixins used in the project for each font
+@function font-family-name($key) {
+  @return map.get($font-faces, $key, name);
+}
 
-@mixin font-light {
-  font-family: map.get($fonts, light, name), sans-serif;
-  font-weight: map.get($fonts, light, weight);
+$font-weights: (
+  regular: 400,
+  medium: 600,
+  bold: 800,
+);
+
+// size: (font-size, line-height)
+$text-sizes: (
+  xs: (12px, 16px),
+  sm: (14px, 20px),
+  md: (16px, 24px),
+  lg: (18px, 28px),
+  xl: (20px, 32px),
+);
+
+// size: ((mobile font-size, line-height), (md and up font-size, line-height))
+$heading-sizes: (
+  sm: ((14px, 20px), (14px, 20px)),
+  md: ((16px, 24px), (16px, 24px)),
+  lg: ((18px, 24px), (18px, 24px)),
+  xl: ((20px, 24px), (24px, 32px)),
+  2xl: ((24px, 32px), (32px, 40px)),
+);
+
+@mixin font-base {
+  font-family: var(--#{$namespace}font-family);
+  font-style: normal;
 }
 
 @mixin font-regular {
-  font-family: map.get($fonts, regular, name), sans-serif;
-  font-weight: map.get($fonts, regular, weight);
+  @include font-base;
+
+  font-weight: map.get($font-weights, regular);
+  letter-spacing: 0;
+}
+
+// Kept for older call sites: there is no light weight in the design system.
+@mixin font-light {
+  @include font-regular;
 }
 
 @mixin font-medium {
-  font-family: map.get($fonts, medium, name), sans-serif;
-  font-weight: map.get($fonts, medium, weight);
+  @include font-base;
+
+  font-weight: map.get($font-weights, medium);
+  letter-spacing: 0;
 }
 
 @mixin font-bold {
-  font-family: map.get($fonts, bold, name), sans-serif;
-  font-weight: map.get($fonts, bold, weight);
+  @include font-base;
+
+  font-weight: map.get($font-weights, bold);
+  letter-spacing: -0.012em;
+}
+
+@mixin text($size: md) {
+  $values: map.get($text-sizes, $size);
+
+  @if not $values {
+    @error 'Text size "#{$size}" does not exist in $text-sizes.';
+  }
+
+  font-size: list.nth($values, 1);
+  line-height: list.nth($values, 2);
+}
+
+@mixin heading($size: md) {
+  $values: map.get($heading-sizes, $size);
+
+  @if not $values {
+    @error 'Heading size "#{$size}" does not exist in $heading-sizes.';
+  }
+
+  $mobile: list.nth($values, 1);
+  $desktop: list.nth($values, 2);
+
+  @include font-bold;
+
+  font-size: list.nth($mobile, 1);
+  line-height: list.nth($mobile, 2);
+
+  @if $mobile != $desktop {
+    @media (width >= 900px) {
+      font-size: list.nth($desktop, 1);
+      line-height: list.nth($desktop, 2);
+    }
+  }
 }

@@ -1,12 +1,5 @@
-/// Import files using @use for non-breakpoint specific styling
-
-// Partials
-@use '../partials/custom-properties/custom-properties';
-@use '../partials/font-face/font-face';
-@use '../partials/keyframes/keyframes';
-@use '../partials/reset';
-@use '../partials/utilities/utilities';
-@use '../partials/base/base';
+/// Materials (components and layout), loaded nested under the widget root
+/// in styles.scss so they outrank a host page's element selectors.
 
 // Components
 @use '../materials/components/accordion/accordion';
@@ -15,7 +8,6 @@
 @use '../materials/components/box/box';
 @use '../materials/components/button/button';
 @use '../materials/components/cart/cart';
-@use '../materials/components/chart-indicator/chart-indicator';
 @use '../materials/components/checklist/checklist';
 @use '../materials/components/content/content';
 @use '../materials/components/creditor-disclaimer/creditor-disclaimer';
@@ -40,12 +32,13 @@
 @use '../materials/components/label/label';
 @use '../materials/components/link/link';
 @use '../materials/components/loader/loader';
+@use '../materials/components/loan/loan';
+@use '../materials/components/valuation/valuation';
 @use '../materials/components/logo/logo';
 @use '../materials/components/modal/modal';
 @use '../materials/components/nav-banner/nav-banner';
 @use '../materials/components/overflow-gallery/overflow-gallery';
 @use '../materials/components/overflow-grid/overflow-grid';
-@use '../materials/components/pie-chart/pie-chart';
 @use '../materials/components/portal/portal';
 @use '../materials/components/preview-card/preview-card';
 @use '../materials/components/product-card/product-card';
@@ -64,3 +57,6 @@
 @use '../materials/layout/hstack/hstack';
 @use '../materials/layout/stack/stack';
 @use '../materials/layout/stepper/stepper';
+
+// Utilities last, so a utility class wins over a material it is put on
+@use '../partials/utilities/utilities';

@@ -1,7 +1,15 @@
+/// A raised panel. In the design system separation comes from surfaces and
+/// borders, so this is a bordered card rather than a shadowed one.
+
 @use '../../../helpers' as *;
 
 .#{$namespace}shadow-box {
   padding: size(2);
   background-color: color(bg, main);
-  box-shadow: scss-var(box-shadow, main);
+  border: 1px solid color(border, main);
+  border-radius: scss-var(border, radius, alt);
+
+  @media (width >= 600px) {
+    padding: size(3);
+  }
 }

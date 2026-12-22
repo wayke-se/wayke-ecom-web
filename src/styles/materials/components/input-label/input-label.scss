@@ -1,60 +1,55 @@
-@use 'sass:color';
-@use '../../../helpers' as *;
+/// A field's label, with an optional help button and foldout.
+/// Also used as the legend in input-group.
 
-// Note: This component is also used as legend in input-group
-// Make sure to check that component as well after making changes in this component
+@use '../../../helpers' as *;
 
 .#{$namespace}input-label {
   $root: &;
-
-  --#{$namespace}label-font-size: #{scss-var(font, size, xsmall)};
 
   display: flex;
   flex-wrap: wrap;
   align-items: center;
 
   &:not(.#{$namespace}no-margin) {
-    margin-bottom: size(0.5);
+    margin-bottom: size(1);
   }
 
   &__label {
     @include font-medium;
+    @include text(sm);
 
     display: block;
-    color: color(text, main);
-    font-size: var(--#{$namespace}label-font-size);
+    color: color(text, strong);
 
     #{$root}--has-error & {
       color: color(semantic, error, text);
     }
 
-    &--is-required {
-      &::after {
-        content: '*';
-        margin-left: 0.25ch;
-        color: color(semantic, error, text);
-      }
+    &--is-required::after {
+      content: '*';
+      margin-left: 0.25ch;
+      color: color(semantic, error, text);
     }
   }
 
   &__help {
     flex-shrink: 0;
-    position: relative; // Used to place help-btn focus above foldout
+    position: relative;
     margin-left: auto;
   }
 
   &__help-btn {
     position: relative;
-    font-size: scss-var(font, size, regular);
-    color: color(primary, main);
-    border-radius: 50%; // Used to display a round focus outline
-    transition: color 200ms ease;
+    font-size: 16px;
+    color: color(text, alt);
+    border-radius: 50%;
+    transition: color scss-var(motion, duration, instant) scss-var(motion, ease);
 
-    &:hover {
-      color: color-mix(in sRGB, color(primary, main), black 5%);
+    @include hover {
+      color: color(text, strong);
     }
 
-    // Increase hitbox of button to increase accessibility
+    // A 40px hit area around the 16px icon
     &::before {
       content: '';
       position: absolute;
@@ -68,11 +63,19 @@
   }
 
   &__foldout {
+    @include text(sm);
+
     width: 100%;
-    background-color: color(bg, alt);
-    padding: size(1.5);
-    margin-top: size(0.5);
+    margin-top: size(1);
+    padding: size(1.5) size(2);
     border-radius: scss-var(border, radius, main);
-    font-size: scss-var(font, size, xsmall);
+    background-color: color(bg, alt);
+    color: color(text, main);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__help-btn {
+      transition: none;
+    }
   }
 }

@@ -20,7 +20,7 @@ class StageCompleted extends HtmlNode {
   render() {
     const { keyValueList, changeButtonTitle, onEdit } = this.props;
     this.node.innerHTML = `
-      <div class="waykeecom-stack waykeecom-stack--1">
+      <div>
         <ul class="waykeecom-key-value-list">
           ${keyValueList
             .map((keyValue) =>
@@ -36,10 +36,8 @@ class StageCompleted extends HtmlNode {
       ${
         onEdit
           ? `
-          <div class="waykeecom-stack waykeecom-stack--1">
-            <div class="waykeecom-align waykeecom-align--end">
-              <button type="button" title="${changeButtonTitle}" class="waykeecom-link">${i18next.t('glossary.change')}</button>
-            </div>
+          <div class="waykeecom-stepper__edit">
+            <button type="button" aria-label="${changeButtonTitle}" class="waykeecom-link">${i18next.t('glossary.change')}</button>
           </div>
           `
           : ''

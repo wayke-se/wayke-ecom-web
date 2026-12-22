@@ -27,6 +27,7 @@ import {
   MaritalStatus,
 } from '../../../sdk';
 import Alert from '../../../Templates/Alert';
+import Icon from '../../../Templates/Icon';
 import { convertCreditAssessmentStatusResponse } from '../../../Utils/convert';
 import ecomEvent, { EcomEvent, EcomStep, EcomView } from '../../../Utils/ecomEvent';
 import { prettyNumber } from '../../../Utils/format';
@@ -1162,14 +1163,7 @@ class CreditAssessment extends HtmlNode {
           <div class="waykeecom-hstack waykeecom-hstack--align-center waykeecom-hstack--spacing-1">
             <div class="waykeecom-hstack__item waykeecom-hstack__item--no-shrink" aria-hidden="true">
               <div class="waykeecom-icon-backdrop waykeecom-icon-backdrop--info-alt">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 16 16"
-                  class="waykeecom-icon"
-                  data-icon="Info"
-                >
-                 <path d="M7 6h2v8H7V6zm0-4v2h2V2H7z" />
-                </svg>
+                ${Icon('info')}
               </div>
             </div>
             <div class="waykeecom-hstack__item">${i18next.t('creditAssessment.whyAnswer')}</div>

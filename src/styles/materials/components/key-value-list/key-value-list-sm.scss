@@ -1,7 +1,0 @@
-@use '../../../helpers' as *;
-
-.#{$namespace}key-value-list {
-  &--large-value {
-    --#{$namespace}value-font-size: #{scss-var(font, size, xlarge)};
-  }
-}

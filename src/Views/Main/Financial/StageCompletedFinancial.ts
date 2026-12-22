@@ -5,7 +5,8 @@ import HtmlNode from '../../../Components/Extension/HtmlNode';
 import { WaykeStore } from '../../../Redux/store';
 import { PaymentType } from '../../../sdk';
 import KeyValueListItem, { KeyValueListItemProps } from '../../../Templates/KeyValueListItem';
-import { prettyNumber } from '../../../Utils/format';
+import { prettyNumber, prettyRate } from '../../../Utils/format';
+import { creditTermsOf, feeIncludedText, interestWithType } from './creditTerms';
 import StageCompletedFinancialCreditAssessment from './StageCompletedFinancialCreditAssessment';
 
 const CREDIT_ASSESSMENT_RESULT = 'credit-assessment-result';
@@ -40,7 +41,7 @@ class StageCompletedFinancial extends HtmlNode {
       const downPayment = currentPaymentLookupResponse.downPaymentSpec.current;
       const creditAmount = currentPaymentLookupResponse.creditAmount;
       const duration = currentPaymentLookupResponse.durationSpec.current;
-      const { interest, effectiveInterest } = currentPaymentLookupResponse.interests;
+      const { effectiveInterest } = currentPaymentLookupResponse.interests;
       const { monthlyCost } = currentPaymentLookupResponse.costs;
 
       const keyValueList: KeyValueListItemProps[] = [
@@ -62,15 +63,25 @@ class StageCompletedFinancial extends HtmlNode {
         },
         {
           key: i18next.t('stageCompletedFinancial.monthlyCost'),
-          value: prettyNumber(monthlyCost, { postfix: 'kr*' }),
+          value: prettyNumber(monthlyCost, { postfix: i18next.t('creditTerms.perMonth') }),
+        },
+        {
+          key: i18next.t('creditTerms.effectiveInterest'),
+          value: prettyRate(effectiveInterest),
         },
       ];
 
       const decision = state.creditAssessmentResponse?.recommendation;
-      const disclaimerText = i18next.t('stageCompletedFinancial.disclaimerText', {
-        interest: prettyNumber(interest * 100, { decimals: 2 }),
-        effectiveInterest: prettyNumber(effectiveInterest * 100, { decimals: 2 }),
-      });
+      const terms = creditTermsOf(currentPaymentLookupResponse, loanDetails);
+      const disclaimerText = [
+        feeIncludedText(currentPaymentLookupResponse),
+        i18next.t('creditTerms.interestCaption', {
+          interest: interestWithType(currentPaymentLookupResponse, terms),
+        }),
+        i18next.t('stageCompletedFinancial.disclaimerText'),
+      ]
+        .filter(Boolean)
+        .join('<br />');
 
       this.node.innerHTML = `
         <div class="waykeecom-stack waykeecom-stack--2">
@@ -94,11 +105,9 @@ class StageCompletedFinancial extends HtmlNode {
             <div class="waykeecom-disclaimer-text">${disclaimerText}</div>
           </div>
         </div>
-        <div class="waykeecom-stack waykeecom-stack--1">
-          <div class="waykeecom-align waykeecom-align--end">
-            <button type="button" title="${i18next.t('stageCompletedFinancial.changeFinancing')}" class="waykeecom-link">${i18next.t('stageCompletedFinancial.changeFinancing')}</button>
+        <div class="waykeecom-stepper__edit">
+            <button type="button" aria-label="${i18next.t('stageCompletedFinancial.changeFinancing')}" class="waykeecom-link">${i18next.t('glossary.change')}</button>
           </div>
-        </div>
       `;
 
       if (decision) {
@@ -126,10 +135,8 @@ class StageCompletedFinancial extends HtmlNode {
       ${
         onEdit
           ? `
-          <div class="waykeecom-stack waykeecom-stack--1">
-            <div class="waykeecom-align waykeecom-align--end">
-              <button type="button" title="${i18next.t('stageCompletedFinancial.changeFinancing')}" class="waykeecom-link">${i18next.t('stageCompletedFinancial.changeFinancing')}</button>
-            </div>
+          <div class="waykeecom-stepper__edit">
+            <button type="button" aria-label="${i18next.t('stageCompletedFinancial.changeFinancing')}" class="waykeecom-link">${i18next.t('glossary.change')}</button>
           </div>
           `
           : ''

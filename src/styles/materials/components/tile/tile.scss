@@ -1,70 +1,101 @@
+/// Cards for accessories and insurances: compact, with the image as a square
+/// thumbnail so one card with a photo doesn't stretch every card in the row.
+
 @use '../../../helpers' as *;
 
 .#{$namespace}tile {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template:
+    'body' 1fr
+    'footer' auto / 1fr;
   height: 100%;
   background-color: color(bg, main);
-  border-radius: scss-var(border, radius, main);
-  box-shadow: scss-var(box-shadow, main);
+  border: 1px solid color(border, main);
+  border-radius: scss-var(border, radius, alt);
   overflow: hidden;
 
+  &:has(> .#{$namespace}tile__hero) {
+    grid-template:
+      'hero body' 1fr
+      'footer footer' auto / auto 1fr;
+  }
+
   &__hero {
-    flex-shrink: 0;
+    grid-area: hero;
     display: block;
-    width: 100%;
+    width: size(8);
+    height: size(8);
+    margin: size(2) 0 0 size(2);
     object-fit: cover;
-    aspect-ratio: scss-var(aspect-ratio, landscape);
+    border-radius: scss-var(border, radius, main);
+    background-color: color(bg, alt);
   }
 
   &__body {
-    flex: 1 1 auto;
-    padding: size(3);
+    grid-area: body;
+    min-width: 0;
+    padding: size(2);
   }
 
   &__header {
     display: flex;
+    gap: size(2);
   }
 
   &__title {
     @include font-bold;
-    
+    @include text(sm);
+
     flex: 1 1 auto;
-    font-size: scss-var(font, size, large);
+    color: color(text, strong);
   }
 
+  // The supplier's logo: fits its box, so it keeps the card's padding
   &__image {
     flex-shrink: 0;
-    padding-left: size(2);
+    width: size(8);
+
+    .#{$namespace}logo {
+      width: 100%;
+      height: size(2.5);
+    }
   }
 
   &__price {
     @include font-medium;
+    @include text(sm);
 
-    margin-top: size(1);
+    margin-top: size(0.5);
+    color: color(text, strong);
+    font-variant-numeric: tabular-nums;
   }
 
   &__price-disclaimer {
-    color: color(text, alt);
-    font-size: scss-var(font, size, small);
+    @include text(xs);
+
     margin-top: size(0.5);
+    color: color(text, alt);
   }
 
   &__description {
-    margin-top: size(2);
+    @include text(sm);
+
     display: -webkit-box; /* stylelint-disable-line value-no-vendor-prefix */
+    margin-top: size(1);
+    color: color(text, alt);
     -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;  
+    -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  
+
   &__read-more {
-    margin-top: size(1);
+    @include text(sm);
+
+    margin-top: size(0.5);
   }
 
   &__footer {
-    flex-shrink: 0;
-    margin-top: auto;
-    padding: 0 size(3) size(3);
+    grid-area: footer;
+    padding: 0 size(2) size(2);
   }
 }

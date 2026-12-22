@@ -1,26 +1,22 @@
-/// Reset default focus on focusable elements and set custom focus styling
+/// One focus ring for everything focusable: 2px design-system blue with a
+/// 2px offset, shown for keyboard focus only. Containers focused from script
+/// (tabindex="-1", such as the modal body) get no ring.
 
 @use '../../helpers' as *;
 
-// Remove inner focus on buttons in Firefox
-:where(#{$root-element} ::-moz-focus-inner) {
-  border: none;
-}
+#{$root-element} {
+  ::-moz-focus-inner {
+    border: 0;
+  }
 
-// Remove default focus outline
-:where(#{$root-element} :focus) {
-  outline: none;
-}
+  :focus {
+    outline: none;
+  }
 
-// Add custom default focus to focusable elements
-:where(
-  #{$root-element} a,
-  #{$root-element} button,
-  #{$root-element} input,
-  #{$root-element} select,
-  #{$root-element} textarea
-) {
-  @include focus {
-    @include focus-style;
+  // :where() keeps this at (0,2,0) so a material can move the ring to a wrapper
+  :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])) {
+    @include focus {
+      @include focus-style;
+    }
   }
 }

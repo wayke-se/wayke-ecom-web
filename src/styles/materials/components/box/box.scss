@@ -1,10 +1,12 @@
 @use '../../../helpers' as *;
 
 .#{$namespace}box {
-  padding: size(1.5);
-  border: scss-var(border, width, main) solid color(border, main);
+  @include text(sm);
+
+  padding: size(1.5) size(2);
   border-radius: scss-var(border, radius, main);
-  font-size: scss-var(font, size, xsmall);
+  background-color: color(bg, alt);
+  color: color(text, main);
 
   & + & {
     margin-top: size(1);

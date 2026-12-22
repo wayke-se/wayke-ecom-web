@@ -1,12 +1,16 @@
 import i18next from '@i18n';
 import HtmlNode from '../../../Components/Extension/HtmlNode';
-import KeyValueListItem from '../../../Templates/KeyValueListItem';
-import { prettyNumber } from '../../../Utils/format';
+import { prettyNumber, prettyRate } from '../../../Utils/format';
 
 interface LoanDetailsMonthlyCostProps {
   monthlyCost: number;
+  effectiveInterest: number;
 }
 
+/**
+ * The monthly cost and the effective rate side by side, in the same size and
+ * weight: the rate may never be less prominent than the cost (2026:1011).
+ */
 class LoanDetailsMonthlyCost extends HtmlNode {
   private props: LoanDetailsMonthlyCostProps;
 
@@ -23,16 +27,20 @@ class LoanDetailsMonthlyCost extends HtmlNode {
   }
 
   render() {
-    const { monthlyCost } = this.props;
+    const { monthlyCost, effectiveInterest } = this.props;
     this.node.innerHTML = `
-      <ul class="waykeecom-key-value-list waykeecom-key-value-list--large-value">
-        ${KeyValueListItem({
-          key: i18next.t('loanDetailsMonthlyCost.monthlyCost'),
-          value: prettyNumber(monthlyCost, {
+      <dl class="waykeecom-loan-figures">
+        <div class="waykeecom-loan-figures__item">
+          <dt class="waykeecom-loan-figures__label">${i18next.t('loanDetailsMonthlyCost.monthlyCost')}</dt>
+          <dd class="waykeecom-loan-figures__value">${prettyNumber(monthlyCost, {
             postfix: i18next.t('loanDetailsMonthlyCost.perMonth'),
-          }),
-        })}
-      </ul>
+          })}</dd>
+        </div>
+        <div class="waykeecom-loan-figures__item">
+          <dt class="waykeecom-loan-figures__label">${i18next.t('creditTerms.effectiveInterest')}</dt>
+          <dd class="waykeecom-loan-figures__value">${prettyRate(effectiveInterest)}</dd>
+        </div>
+      </dl>
     `;
   }
 }

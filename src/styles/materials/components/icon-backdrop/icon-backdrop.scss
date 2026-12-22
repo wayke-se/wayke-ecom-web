@@ -11,11 +11,11 @@
   border-radius: 50%;
   background-color: color(bg, alt);
   color: color(text, main);
-  font-size: scss-var(font, size, regular);
+  font-size: 12px;
 
   &--success {
-    background-color: color(semantic, success, alt);
-    color: color(semantic, success, text);
+    background-color: color(semantic, success, fill);
+    color: color(text, inverted);
   }
 
   &--error {
@@ -28,9 +28,8 @@
     color: color(semantic, info, text);
   }
 
-  // Darker variant of info used on info alt background
   &--info-alt {
-    background-color: color(semantic, info, main);
+    background-color: color(bg, main);
     color: color(semantic, info, text);
   }
 }

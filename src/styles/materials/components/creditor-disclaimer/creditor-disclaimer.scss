@@ -1,28 +1,35 @@
-@use "../../../helpers" as *;
+/// Konsumentverket's credit warning ("Att låna kostar pengar!"), required
+/// wherever credit is offered in Sweden. Always shown in full.
+
+@use '../../../helpers' as *;
 
 .#{$namespace}creditor-disclaimer {
+  @include text(sm);
+
   display: flex;
   align-items: flex-start;
-  flex-wrap: wrap;
-  gap: size(2);
-  font-size: scss-var(font, size, small);
-  line-height: 1.3;
+  gap: size(1.5);
+  padding: size(2);
+  border: 1px solid color(semantic, error, main);
+  border-radius: scss-var(border, radius, main);
+  background-color: color(semantic, error, alt);
+  color: color(text, main);
 
   &__icon {
     flex-shrink: 0;
+    color: color(semantic, error, fill);
 
     svg {
       display: block;
-      width: auto;
-      height: 3lh;
+      width: size(3);
+      height: size(3);
     }
   }
 
   &__body {
     flex: 1 1 20ch;
-    display: flex;
-    flex-direction: column;
-    gap: size(0.25);
+    display: grid;
+    gap: size(0.5);
 
     p {
       margin: 0;
@@ -31,5 +38,10 @@
 
   &__heading {
     @include font-bold;
+
+    margin: 0;
+    @include text(md);
+
+    color: color(text, strong);
   }
 }

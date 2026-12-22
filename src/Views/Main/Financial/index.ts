@@ -7,14 +7,18 @@ import { goTo, resetPaymentLookupResponse, setFinancial } from '../../../Redux/a
 import { WaykeStore } from '../../../Redux/store';
 import watch from '../../../Redux/watch';
 import { PaymentType } from '../../../sdk';
+import Icon from '../../../Templates/Icon';
 import ListItem from '../../../Templates/ListItem';
 import { waykeImage } from '../../../Utils/cdn';
 import { Image } from '../../../Utils/constants';
 import ecomEvent, { EcomEvent, EcomStep, EcomView } from '../../../Utils/ecomEvent';
-import { formatShortDescription, prettyNumber } from '../../../Utils/format';
+import { formatShortDescription, prettyNumber, prettyRate } from '../../../Utils/format';
 import { DISCLAIMER_WRAPPER_NODE } from './CreditAssessment';
 import Loan from './Loan';
 import StageCompletedFinancial from './StageCompletedFinancial';
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 import { extractLoanIndex, extractPaymentType, findSelectedLoan } from './utils';
 
 const PROCEED = 'button-financial-proceed';
@@ -68,6 +72,12 @@ class Financial extends HtmlNode {
     this.paymentType = value;
 
     this.render(true);
+    // The render replaced the radio: give focus back so arrow keys keep working
+    if (currentTarget.id) {
+      this.node
+        .querySelector<HTMLInputElement>(`[id="${currentTarget.id}"]`)
+        ?.focus({ preventScroll: true });
+    }
     const _paymentType = extractPaymentType(this.paymentType);
 
     switch (_paymentType) {
@@ -188,14 +198,7 @@ class Financial extends HtmlNode {
           id: RADIO_FINANCIAL_CASH,
           value: PaymentType.Cash,
           title: i18next.t('financial.cash'),
-          description: `
-            <div class="waykeecom-box">
-              <div class="waykeecom-content waykeecom-content--inherit-size">
-                <ul class="waykeecom-content__ul">
-                  <li class="waykeecom-content__li">${i18next.t('financial.cashDescription', { contactName: contactInformation?.name })}</li>
-                </ul>
-              </div>
-            </div>`,
+          description: `<p class="waykeecom-payment-option__text">${i18next.t('financial.cashDescription', { contactName: contactInformation?.name })}</p>`,
           meta: `<div class="waykeecom-text waykeecom-text--font-bold">${prettyNumber(cash.price, {
             postfix: cash.unit,
           })}</div>`,
@@ -205,7 +208,8 @@ class Financial extends HtmlNode {
       loans.forEach((loan, index) => {
         const loanPrice = loan.price;
         const duration = loan.loanDetails?.durationSpec.default;
-        const interest = loan.loanDetails?.interests.interest || NaN;
+        const interest = loan.loanDetails?.interests.interest;
+        const effectiveInterest = loan.loanDetails?.interests.effectiveInterest;
         const getCreditAmount = loan.loanDetails?.creditAmount || NaN;
         const shouldUseCreditScoring = loan.loanDetails?.shouldUseCreditScoring;
 
@@ -213,39 +217,32 @@ class Financial extends HtmlNode {
           id: `${RADIO_FINANCIAL_LOAN}-${index}`,
           value: `${PaymentType.Loan}-${index}`,
           title: loan.name,
+          // Text first, then the bank's logo, like a description; the effective
+          // rate sits in the text with the other terms.
           description: `
-          <div class="waykeecom-box">
-            <div class="waykeecom-stack waykeecom-stack--2">
-              <div class="waykeecom-content waykeecom-content--inherit-size">
-                <ul class="waykeecom-content__ul">
-                ${
-                  shouldUseCreditScoring
-                    ? `
-                  <li class="waykeecom-content__li">
-                    <div>
-                      <span class="waykeecom-text waykeecom-text--valign-middle">${i18next.t('financial.loanApplicationOnline')} </span>
-                      <img src="${Image.bankid}" alt="BankID logotyp" class="waykeecom-image waykeecom-image--inline" aria-hidden="true" />
-                      <span class="waykeecom-text waykeecom-text--valign-middle">${i18next.t('financial.loanApplicationResponse')}</span>
-                    </div>
-                  </li>
-                  `
-                    : ''
-                }
-                  <li class="waykeecom-content__li">${i18next.t('financial.paymentAtContract', { contactName: contactInformation?.name })}</li>
-                  <li class="waykeecom-content__li">${i18next.t('financial.calculatedOn', { creditAmount: prettyNumber(getCreditAmount, { postfix: 'kr' }), duration, interest: prettyNumber(interest * 100, { decimals: 2 }) })}</li>
-                </ul>
-              </div>
-            </div>
             ${
-              loan.logo
-                ? `<div class="waykeecom-stack waykeecom-stack--2">
-                  <div class="waykeecom-align waykeecom-align--center">
-                    <img src="${waykeImage(loan.logo, { format: 'png' })}" alt="${loan.name} logotyp" class="waykeecom-image waykeecom-image--loan-logo" />
-                  </div>
-                </div>`
+              shouldUseCreditScoring
+                ? `<p class="waykeecom-payment-option__text">
+                    ${i18next.t('financial.loanApplicationOnline')}
+                    <img src="${Image.bankid}" alt="" class="waykeecom-image waykeecom-image--inline" />
+                    ${i18next.t('financial.loanApplicationResponse')}
+                  </p>`
                 : ''
             }
-          </div>
+            <p class="waykeecom-payment-option__text">${i18next.t('financial.paymentAtContract', { contactName: contactInformation?.name })}</p>
+            <p class="waykeecom-payment-option__text">
+              ${i18next.t('financial.calculatedOn', { creditAmount: prettyNumber(getCreditAmount, { postfix: 'kr' }), duration, interest: prettyRate(interest) })}
+              ${
+                effectiveInterest !== undefined
+                  ? `${capitalize(i18next.t('financial.effectiveInterestShort', { effectiveInterest: prettyRate(effectiveInterest) }))}.`
+                  : ''
+              }
+            </p>
+            ${
+              loan.logo
+                ? `<img src="${waykeImage(loan.logo, { format: 'png' })}" alt="" class="waykeecom-payment-option__logo" />`
+                : ''
+            }
           `,
           meta: `<div class="waykeecom-text waykeecom-text--font-bold">${prettyNumber(loanPrice, {
             postfix: loan.unit,
@@ -266,45 +263,25 @@ class Financial extends HtmlNode {
           footer:
             this.props.marketCode === 'SE'
               ? `
-              <div class="waykeecom-box" role="status" aria-live="polite">
               <div class="waykeecom-creditor-disclaimer">
                 <div class="waykeecom-creditor-disclaimer__icon" aria-hidden="true">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="59"
-                    height="53"
-                    viewBox="0 0 59 53"
-                    fill="none"
-                  >
-                    <title>Varning</title>
-                    <path
-                      d="M29.5255 20.3569V30.5712M29.5255 40.7855H29.551M54.3173 43.3391L33.9335 7.58906C33.4891 6.80308 32.8445 6.14932 32.0657 5.69448C31.2868 5.23964 30.4015 5 29.5001 5C28.5986 5 27.7133 5.23964 26.9344 5.69448C26.1556 6.14932 25.5111 6.80308 25.0666 7.58906L4.68285 43.3391C4.23359 44.1188 3.99802 45.0038 4.00001 45.9042C4.002 46.8046 4.24148 47.6884 4.69417 48.4662C5.14687 49.244 5.79668 49.8879 6.57776 50.3329C7.35883 50.7778 8.2434 51.0079 9.14179 50.9998H49.9093C50.8034 50.9989 51.6815 50.7622 52.4554 50.3136C53.2294 49.865 53.8719 49.2202 54.3186 48.444C54.7652 47.6677 55.0002 46.7874 55 45.8913C54.9998 44.9953 54.7643 44.1151 54.3173 43.3391Z"
-                      stroke="#A43333"
-                      stroke-width="4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
+                  ${Icon('triangle-alert', { size: 24 })}
                 </div>
                 <div class="waykeecom-creditor-disclaimer__body">
-                  <div class="waykeecom-creditor-disclaimer__heading">Att låna kostar pengar!</div>
+                  <p class="waykeecom-creditor-disclaimer__heading">Att låna kostar pengar!</p>
                   <p>
                     Om du inte kan betala tillbaka skulden i tid riskerar du en betalningsanmärkning. Det kan
                     leda till svårigheter att få hyra bostad, teckna abonnemang och få nya lån. För stöd, vänd
                     dig till budget- och skuldrådgivningen i din kommun. Kontaktuppgifter finns på 
                     <a
                       href="https://www.konsumentverket.se/"
-                      title="Konsumentverket"
                       target="_blank"
                       rel="noopener noreferrer nofollow"
                       class="waykeecom-link waykeecom-link--no-external-icon"
-                    >
-                      konsumentverket.se
-                    </a>.
+                    >konsumentverket.se<span class="waykeecom-sr-only"> (${i18next.t('glossary.opensInNewTab')})</span></a>.
                   </p>
                 </div>
               </div>
-            </div>
           `
               : '',
           options: firstGroupOptions,

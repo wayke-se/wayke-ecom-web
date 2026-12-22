@@ -23,27 +23,32 @@ class InputRadioField extends HtmlNode {
 
   render() {
     const { id, title, value, name, checked, meta, description, disabled, onClick } = this.props;
+    // The price and the description describe the option; only the title names it
+    const describedBy = [meta && `${id}-meta`, description && `${id}-description`]
+      .filter(Boolean)
+      .join(' ');
     this.node.innerHTML = `
-      <div class="waykeecom-input-selection" role="radio">
+      <div class="waykeecom-input-selection">
         <input
           type="radio"
           id="${id}"
           value="${value}"
           name="${name}"
           ${checked ? 'checked="true"' : ''}
-          ${disabled ? 'disabled=""' : ''} 
+          ${disabled ? 'disabled=""' : ''}
+          ${describedBy ? `aria-describedby="${describedBy}"` : ''}
           class="waykeecom-input-selection__input"
         />
         <div class="waykeecom-input-selection__header">
           <label for="${id}" class="waykeecom-input-selection__label">${title}</label>
-          ${meta ? `<div class="waykeecom-input-selection__meta">${meta}</div>` : ''}
+          ${meta ? `<div class="waykeecom-input-selection__meta" id="${id}-meta">${meta}</div>` : ''}
         </div>
         ${
           description
             ? `
-              <label for="${id}" class="waykeecom-input-selection__description">
+              <div class="waykeecom-input-selection__description" id="${id}-description">
                 ${description}
-              </label>
+              </div>
             `
             : ''
         }

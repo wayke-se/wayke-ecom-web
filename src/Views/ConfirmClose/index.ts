@@ -2,6 +2,7 @@ import i18next from '@i18n';
 import Button from '../../Components/Button/Button';
 import ButtonAlt from '../../Components/Button/ButtonAlt';
 import HtmlNode from '../../Components/Extension/HtmlNode';
+import Icon from '../../Templates/Icon';
 
 const CONFIRM_CLOSE_NODE = 'confirm-close-node';
 const ABORT_CLOSE_NODE = 'abort-close-node';
@@ -29,14 +30,7 @@ class ConfirmClose extends HtmlNode {
           <div class="waykeecom-hstack waykeecom-hstack--spacing-2 waykeecom-hstack--align-center">
             <div class="waykeecom-hstack__item" aria-hidden="true">
               <div class="waykeecom-icon-backdrop waykeecom-icon-backdrop--error">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 16 16"
-                  class="waykeecom-icon"
-                  data-icon="Exclamation mark"
-                >
-                  <path d="M7.1 9.6 6.7 2h2.7L9 9.6H7.1zM8 11c-.8 0-1.5.7-1.5 1.5S7.2 14 8 14s1.5-.7 1.5-1.5S8.8 11 8 11z" />
-                </svg>
+                ${Icon('circle-alert')}
               </div>
             </div>
             <div class="waykeecom-hstack__item">

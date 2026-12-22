@@ -1,5 +1,9 @@
 const nbNO = {
   glossary: {
+    purchaseSteps: 'Kjøpets trinn',
+    opensInNewTab: 'åpnes i ny fane',
+    step: 'Steg {{index}}',
+    completed: 'Fullført',
     change: 'Endre',
     showPrevious: 'Vis forrige',
     showNext: 'Vis neste',
@@ -64,7 +68,7 @@ const nbNO = {
     notAvailable: 'Denne bilen er dessverre ikke lenger tilgjengelig.',
     socialIdNotMatchingError:
       'Personnummeret i første trinn samsvarer ikke med det som er knyttet til BankID',
-    confirmConditionsTitle: 'Jeg godkjenner {{link}}.',
+    confirmConditionsTitle: 'Jeg godkjenner {{link}}',
     insuranceText: 'og har tatt del av informasjonen om forsikringsformidling',
     reserveButton: 'Reserver bilen',
     policyText: 'Dine personopplysninger behandles og lagres i samsvar med vår {{link}}.',
@@ -260,7 +264,8 @@ const nbNO = {
     loanApplicationOnline: 'Lånesøknad online med BankID',
     loanApplicationResponse: ' – svar direkte!',
     paymentAtContract: 'Betaling skjer hos {{contactName}} ved kontraktsignering.',
-    calculatedOn: 'Beregnet på {{creditAmount}} kr, {{duration}} mnd, {{interest}}% rente.',
+    calculatedOn: 'Beregnet på {{creditAmount}}, {{duration}} mnd, {{interest}} rente.',
+    effectiveInterestShort: 'eff. rente {{effectiveInterest}}',
     from: 'Fra',
     proceed: 'Gå videre',
     privateLeasing: 'Privatleasing',
@@ -276,6 +281,7 @@ const nbNO = {
     financialEdit: 'Rediger finansiering',
   },
   loan: {
+    lockedByDealer: 'Låst av forhandleren',
     title: 'Billån',
     description: 'Finansier bilen med billån via {{name}}.',
     creditScoringInfo:
@@ -291,8 +297,10 @@ const nbNO = {
     proceedButton: 'Gå videre',
   },
   loanDetails: {
-    disclaimerText:
-      '*Beregnet på {{interest}} % rente (effektiv {{effectiveInterest}} %). Den renten du får settes ved kontraktsignering.',
+    summaryLabel: 'Ditt lån hos {{name}}',
+    downPaymentShare: 'Kontantinnsats ({{percent}} %)',
+    loanShare: 'Lån ({{percent}} %)',
+    disclaimerText: 'Den renten du får settes ved kontraktsignering.',
     showDetails: 'Vis detaljer',
     details: 'Detaljer',
     repaymentPeriod: 'Avbetalingsperiode',
@@ -303,7 +311,7 @@ const nbNO = {
     administrationFee: 'Administrasjonskostnader',
     totalCreditCost: 'Total kredittkostnad',
     disclaimerText1:
-      '*Dette er ikke det endelige tilbudet. Renten kan endres hvis det gjøres justeringer i den opprinnelige nedbetalingsplanen, tillegg i utstyr eller andre endringer som påvirker det opprinnelige prisforslaget.',
+      'Dette er ikke det endelige tilbudet. Renten kan endres hvis det gjøres justeringer i den opprinnelige nedbetalingsplanen, tillegg i utstyr eller andre endringer som påvirker det opprinnelige prisforslaget.',
     disclaimerText2:
       'Hvis markedsrenten endres, kan månedskostnaden endres tilsvarende. Månedskostnaden kan også påvirkes av den kredittvurderingen som gjøres etter en kredittsjekk.',
     moreInfo: 'Mer informasjon om {{loanOrgName}}',
@@ -319,14 +327,42 @@ const nbNO = {
     administrationFee: 'Administrasjonskostnader',
     totalCreditCost: 'Total kredittkostnad',
     disclaimerText1:
-      '*Dette er ikke det endelige tilbudet. Renten kan endres hvis det gjøres justeringer i den opprinnelige nedbetalingsplanen, tillegg i utstyr eller andre endringer som påvirker det opprinnelige prisforslaget.',
+      'Dette er ikke det endelige tilbudet. Renten kan endres hvis det gjøres justeringer i den opprinnelige nedbetalingsplanen, tillegg i utstyr eller andre endringer som påvirker det opprinnelige prisforslaget.',
     disclaimerText2:
       'Hvis markedsrenten endres, kan månedskostnaden endres tilsvarende. Månedskostnaden kan også påvirkes av den kredittvurderingen som gjøres etter en kredittsjekk.',
     moreInfo: 'Mer informasjon om {{loanOrgName}}',
   },
+  creditTerms: {
+    effectiveInterest: 'Effektiv rente',
+    feeIncluded: 'inkl. termingebyr {{fee}}',
+    interestCaption: 'rente {{interest}}',
+    representativeExample: 'Representativt eksempel',
+    cashPrice: 'Kontantpris',
+    downPayment: 'Kontantinnsats',
+    loanAmount: 'Lånebeløp',
+    interest: 'Rente',
+    repaymentPeriod: 'Nedbetalingstid',
+    months: 'mnd',
+    instalments: 'Avdrag',
+    finalPayment: 'Sluttbetaling (restverdi {{percent}} %)',
+    setupFee: 'Etableringsgebyr',
+    registrationFee: 'Tinglysingsgebyr',
+    administrationFee: 'Termingebyr',
+    perMonth: 'kr/mnd',
+    totalCreditCost: 'Totale kredittkostnader',
+    totalAmountToPay: 'Totalt beløp å betale',
+    totalCost: 'Total kostnad',
+    creditor: 'Kredittgiver',
+    creditIntermediary: 'Kredittformidler',
+    interestType: { FIXED: 'fast', VARIABLE: 'flytende' },
+    intermediary: {
+      TIED: '{{seller}}, tilknyttet kredittformidler (formidler kun {{institution}})',
+      INDEPENDENT: '{{seller}}, uavhengig kredittformidler',
+    },
+  },
   loanDetailsMonthlyCost: {
     monthlyCost: 'Månedskostnad for lånet',
-    perMonth: 'kr/mnd*',
+    perMonth: 'kr/mnd',
   },
   stageCompletedFinancial: {
     downPayment: 'Kontantinnsats',
@@ -334,8 +370,7 @@ const nbNO = {
     repaymentPeriod: 'Avbetalingsperiode',
     months: 'mnd',
     monthlyCost: 'Månedskostnad for lånet',
-    disclaimerText:
-      '*Beregnet på {{interest}} % rente (effektiv {{effectiveInterest}} %). Den renten du får settes ved kontraktsignering.',
+    disclaimerText: 'Den renten du får settes ved kontraktsignering.',
     orderAlmostReady: 'Bestillingen er snart klar, her ser du ditt lånebeskjed:',
     changeFinancing: 'Endre finansiering',
     financing: 'Finansiering',
@@ -440,6 +475,7 @@ const nbNO = {
     changeButtonTitle: 'Endre forsikring',
   },
   tradeIn: {
+    changeAriaLabel: 'Endre innbyttebil',
     title: 'Innbyttebil',
     mileage: 'Kjørelengde',
     description: 'Beskrivelse',

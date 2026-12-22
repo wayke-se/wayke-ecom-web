@@ -1,4 +1,5 @@
 import i18next from '@i18n';
+import Icon from '../../Templates/Icon';
 import HtmlNode from '../Extension/HtmlNode';
 
 interface ArrowProps {
@@ -29,29 +30,20 @@ class Arrow extends HtmlNode {
       return;
     }
 
-    const { title, dataIcon, path } =
+    const { title, dataIcon } =
       this.props.direction === 'left'
         ? {
             title: i18next.t('glossary.showPrevious'),
-            dataIcon: 'Chevron left',
-            path: '<path d="m5.4 7 5.2-5 1 1-5.2 5 5.2 5-1.1 1-5.2-5-1-1 1.1-1z" />',
+            dataIcon: 'chevron-left' as const,
           }
         : {
             title: i18next.t('glossary.showNext'),
-            dataIcon: 'Chevron right',
-            path: '<path d="m10.5 9-5.2 5-1-1 5.2-5-5.2-5 1.1-1 5.2 5 1 1-1.1 1z" />',
+            dataIcon: 'chevron-right' as const,
           };
 
     this.node.innerHTML = `
       <button type="button" title="${title}" class="waykeecom-icon-button">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 16 16"
-          class="waykeecom-icon"
-          data-icon="${dataIcon}"
-        >
-          ${path}
-        </svg>
+        ${Icon(dataIcon, { size: 20 })}
       </button>
     `;
 

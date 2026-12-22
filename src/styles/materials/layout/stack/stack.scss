@@ -1,10 +1,13 @@
 @use '../../../helpers' as *;
 
+// Rhythm: 05/1 inside a block (label, help text), 2 between related items,
+// 3 between blocks of a step (20px, so blocks read as groups, not a flat list),
+// 4 between sections.
 $stack-size: (
   '05': 0.5,
   '1': 1,
   '2': 2,
-  '3': 3,
+  '3': 2.5,
   '4': 4,
 );
 

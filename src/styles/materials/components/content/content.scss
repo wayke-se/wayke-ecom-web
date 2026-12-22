@@ -2,7 +2,7 @@
 
 .#{$namespace}content {
   $root: &;
-  $content-margin: 0.75em;
+  $content-margin: size(1);
 
   --#{$namespace}content-font-size: #{scss-var(font, size, small)};
 

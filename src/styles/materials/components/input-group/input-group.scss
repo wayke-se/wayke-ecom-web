@@ -10,7 +10,7 @@
 
   &__item {
     & + & {
-      margin-top: size(2);
+      margin-top: size(1);
     }
   }
 
@@ -18,8 +18,7 @@
     margin-top: size(2);
   }
 
-  // This component uses input-label for styling on the legend
-  // This makes it possible to use input-label's help and share it's components
+  // The legend uses input-label, so it shares the label's help button
   .#{$namespace}input-label {
     width: 100%;
     padding: 0;

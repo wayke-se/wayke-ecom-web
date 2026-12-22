@@ -24,7 +24,6 @@ import ecomEvent, {
 } from './Utils/ecomEvent';
 import { unregisterAllIntervals } from './Utils/intervals';
 import { StageMapKeys } from './Utils/stage';
-import { useVwListner } from './Utils/vw';
 import ConfirmClose from './Views/ConfirmClose';
 import Main from './Views/Main';
 import OrderCallback from './Views/OrderCallback';
@@ -62,7 +61,6 @@ class App {
     store: WaykeStore;
     modal?: Modal;
     lastTrigger?: HTMLElement; // The element that triggered the modal
-    unsubribeVwListner?: () => void;
   } = {
     store: createStore(),
   };
@@ -178,7 +176,6 @@ class App {
     }
 
     this.root.innerHTML = '';
-    this.contexts?.unsubribeVwListner?.();
 
     unregisterAllIntervals();
     unregisterAllSubscriptions();
@@ -257,9 +254,6 @@ class App {
   private render(callbackOrder?: CallbackOrder) {
     if (!this.contexts.lastTrigger) {
       this.contexts.lastTrigger = document.activeElement as HTMLElement;
-    }
-    if (!this.contexts.unsubribeVwListner) {
-      this.contexts.unsubribeVwListner = useVwListner();
     }
     this.contexts.modal = new Modal(this.root, {
       title: i18next.t('glossary.modalTitle'),

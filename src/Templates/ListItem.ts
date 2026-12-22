@@ -1,3 +1,6 @@
+import i18next from '@i18n';
+import Icon from './Icon';
+
 interface ListItemProps {
   title: string;
   active?: boolean;
@@ -6,12 +9,13 @@ interface ListItemProps {
   index: number;
 }
 
+const checkIcon = Icon('check', { size: 14 });
+
 const ListItem = (element: HTMLElement, props: ListItemProps) => {
-  const { title, active, completed, id } = props;
+  const { title, active, completed, id, index } = props;
   const existingListItem = document.getElementById(id);
 
   const item = existingListItem ? existingListItem : document.createElement('li');
-  //item.setAttribute('aria-label', title);
 
   if (!existingListItem) {
     item.setAttribute('id', id);
@@ -19,7 +23,6 @@ const ListItem = (element: HTMLElement, props: ListItemProps) => {
 
   const className = ['waykeecom-stepper__item'];
   item.removeAttribute('aria-current');
-  item.removeAttribute('aria-disabled');
 
   if (active) {
     className.push('waykeecom-stepper__item--is-active');
@@ -28,32 +31,22 @@ const ListItem = (element: HTMLElement, props: ListItemProps) => {
     className.push('waykeecom-stepper__item--is-complete');
   } else {
     className.push('waykeecom-stepper__item--is-disabled');
-    item.setAttribute('aria-disabled', 'true');
   }
 
   item.className = className.join(' ');
   item.innerHTML = `
-    <header class="waykeecom-stepper__header">
-      <div class="waykeecom-stepper__icon" aria-hidden="true">
-        <div class="waykeecom-icon-backdrop waykeecom-icon-backdrop--success">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 16 16"
-            class="waykeecom-icon"
-            data-icon="Check"
-          >
-            <path d="M12.3 3.3 6 9.6 3.7 7.3c-.4-.4-1-.4-1.4 0-.4.4-.4 1 0 1.4l3 3c.4.4 1 .4 1.4 0l7-7c.4-.4.4-1 0-1.4-.4-.4-1-.4-1.4 0z"/>
-          </svg>
-        </div>
-      </div>
-      <h3 class="waykeecom-heading waykeecom-heading--3 waykeecom-no-margin">
-        <span class="waykeecom-stepper__stage">
-          Steg ${props.index} –
-        </span>
-        ${title}
-        ${completed ? '<span class="waykeecom-sr-only">(Färdigställt)</span>' : ''}
+    <div class="waykeecom-stepper__header">
+      <span class="waykeecom-stepper__marker" aria-hidden="true">
+        ${completed && !active ? checkIcon : index}
+      </span>
+      <h3 class="waykeecom-stepper__title">
+        <span class="waykeecom-sr-only">${i18next.t('glossary.step', { index })}: </span>${title}${
+          completed && !active
+            ? ` <span class="waykeecom-sr-only">(${i18next.t('glossary.completed')})</span>`
+            : ''
+        }
       </h3>
-    </header>
+    </div>
     <div class="waykeecom-stepper__body"></div>
   `;
 

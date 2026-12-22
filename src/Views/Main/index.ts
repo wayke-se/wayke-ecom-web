@@ -52,6 +52,7 @@ class Main extends HtmlNode {
 
     const stepper = document.createElement('ol');
     stepper.className = 'waykeecom-stepper';
+    stepper.setAttribute('aria-label', i18next.t('glossary.purchaseSteps'));
     asideStepperWrapper.appendChild(stepper);
 
     const size = stages?.length;

@@ -1,40 +1,39 @@
-@use 'sass:color';
 @use '../../../helpers' as *;
 
 .#{$namespace}textarea {
-  --#{$namespace}textarea-padding: #{size(1.5)};
-
   @include appearance(none);
+  @include font-regular;
 
   display: block;
   width: 100%;
-  min-height: 150px;
+  min-height: 120px;
   max-height: 300px;
-  padding: var(--#{$namespace}textarea-padding);
-  border: scss-var(border, width, main) solid color(border, main);
+  padding: size(1.5) size(2);
+  background-color: color(input, bg);
+  border: 1px solid color(input, border);
   border-radius: scss-var(border, radius, main);
-  box-shadow: scss-var(box-shadow, alt);
+  color: color(input, text);
   resize: vertical;
-  -webkit-tap-highlight-color: rgb(255, 255, 255, 0);
+  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 
+  @include hover {
+    border-color: color(input, border-hover);
+  }
+
   &[disabled] {
-    opacity: 0.37;
+    border-style: dashed;
+    color: color(disabled, text);
     cursor: not-allowed;
   }
 
-  &:focus {
-    outline: none;
-    border-color: color-mix(in sRGB, color(border, main), black 20%);
+  @include placeholder {
+    color: color(input, placeholder);
+    opacity: 1;
   }
 
-  @include placeholder {
-    @include font-light;
-    
-    color: color(text, alt);
-  };
-
   &--has-error {
-    border-color: color(semantic, error, text);
+    border-color: color(semantic, error, fill);
+    box-shadow: inset 0 0 0 1px color(semantic, error, fill);
   }
 }

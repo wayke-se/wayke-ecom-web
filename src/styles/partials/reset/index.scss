@@ -1,10 +1,10 @@
-/// Bundles all reset styling into one file
+/// Bundles all reset styling into one file.
+///
+/// The widget lives inside someone else's page, so the resets are written as
+/// `.waykeecom-root <element>` (specificity 0,1,1): that is enough to undo a
+/// host's element selectors (`h3 { … }`, `button { … }`) while the materials,
+/// nested as `.waykeecom-root .waykeecom-*` (0,2,0), still win over the reset.
 
-@use 'button';
-@use 'dl';
-@use 'focus';
-@use 'iframe';
-@use 'img';
-@use 'input';
 @use 'root';
-@use 'typography';
+@use 'elements';
+@use 'focus';

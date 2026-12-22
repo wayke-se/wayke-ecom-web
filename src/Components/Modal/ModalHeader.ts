@@ -29,7 +29,7 @@ class ModalHeader extends HtmlNode {
     this.node.innerHTML = `
       <div class="waykeecom-header">
         <div class="waykeecom-header__logo">
-          <h2 class="waykeecom-no-margin">
+          <h2 class="waykeecom-header__title">
           ${
             logo
               ? `
@@ -37,12 +37,12 @@ class ModalHeader extends HtmlNode {
                   src="${logo}"
                   ${logoX2 ? `srcset="${logoX2} 2x"` : ''}
                   alt="${title}"
-                  class="waykevaluation-image"
+                  class="waykeecom-header__logo-image"
                 />
               `
               : getWordmarkLogotype({
                   market: this.props.marketCode,
-                  className: 'waykevaluation-header__logo--svg',
+                  className: 'waykeecom-header__logo-svg',
                 })
           }
           </h2>

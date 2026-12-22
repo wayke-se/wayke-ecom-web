@@ -1,77 +1,128 @@
-@use 'sass:color';
-@use 'sass:math';
+/// Buttons after the design system's matrix: full pill, 48px for a step's
+/// main action, 40px small. Variants bind local custom properties, so hover
+/// and disabled only swap tokens.
+///
+/// - action: brand fill, the one call to action in a step (design system "cta")
+/// - primary: neutral fill
+/// - action-alt: soft brand fill, a second choice next to the action
+/// - action-clear: no fill, for skip and cancel
+/// - success: confirmation
+
 @use '../../../helpers' as *;
 
-@mixin button-tone($bg, $text) {
-  background-color: $bg;
-  color: $text;
+.#{$namespace}button {
+  --#{$namespace}button-bg: #{color(primary, main)};
+  --#{$namespace}button-bg-hover: #{color(primary, hover)};
+  --#{$namespace}button-fg: #{color(primary, text)};
+  --#{$namespace}button-border: transparent;
+
+  @include font-medium;
+  @include text(sm);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: size(1);
+  min-height: scss-var(size, button-height, lg);
+  padding: size(1) size(2.5);
+  border: 1px solid var(--#{$namespace}button-border);
+  border-radius: scss-var(border, radius, full);
+  background-color: var(--#{$namespace}button-bg);
+  color: var(--#{$namespace}button-fg);
+  text-decoration: none;
+  user-select: none;
+  transition:
+    background-color scss-var(motion, duration, instant) scss-var(motion, ease),
+    color scss-var(motion, duration, instant) scss-var(motion, ease),
+    transform scss-var(motion, duration, instant) scss-var(motion, ease);
 
   &:not([disabled]) {
     @include hover {
-      background-color: color-mix(in sRGB, $bg, black 5%);
+      background-color: var(--#{$namespace}button-bg-hover);
+    }
+
+    &:active {
+      transform: scale(0.98);
     }
   }
-}
-
-.#{$namespace}button {
-  @include font-medium;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: scss-var(size, input-height, mobile);
-  padding: size(1.5) size(4);
-  border-radius: math.div(scss-var(size, input-height, mobile), 2);
-  font-size: scss-var(font, size, small);
-  user-select: none;
-  transform-origin: 50% 50%;
-  transition: transform 200ms ease, background-color 200ms ease;
 
   &[disabled] {
-    opacity: 0.37;
+    --#{$namespace}button-bg: #{color(disabled, bg)};
+    --#{$namespace}button-bg-hover: #{color(disabled, bg)};
+    --#{$namespace}button-fg: #{color(disabled, text)};
+
     cursor: not-allowed;
   }
 
-  &:active {
-    transform: scale(0.97);
-  }
-
   &--primary {
-    @include button-tone(var(--color-primary-main), color(primary, text));
+    --#{$namespace}button-bg: #{color(primary, main)};
+    --#{$namespace}button-bg-hover: #{color(primary, hover)};
+    --#{$namespace}button-fg: #{color(primary, text)};
   }
 
   &--action {
-    @include button-tone(color(action, main), color(action, text));
+    --#{$namespace}button-bg: #{color(action, main)};
+    --#{$namespace}button-bg-hover: #{color(action, hover)};
+    --#{$namespace}button-fg: #{color(action, text)};
   }
 
   &--action-alt {
-    @include button-tone(color(action, alt), color(action, main));
+    --#{$namespace}button-bg: #{color(action, alt)};
+    --#{$namespace}button-bg-hover: #{color(action, alt-hover)};
+    --#{$namespace}button-fg: #{color(action, alt-text)};
+  }
+
+  &--secondary {
+    --#{$namespace}button-bg: #{color(secondary, main)};
+    --#{$namespace}button-bg-hover: #{color(secondary, hover)};
+    --#{$namespace}button-fg: #{color(secondary, text)};
   }
 
   &--action-clear {
-    @include button-tone(transparent, color(action, main));
+    --#{$namespace}button-bg: transparent;
+    --#{$namespace}button-bg-hover: #{color(bg, transparent-hover)};
+    --#{$namespace}button-fg: #{color(text, main)};
+
+    min-height: scss-var(size, button-height, md);
   }
 
   &--success {
-    @include button-tone(color(semantic, success, alt), color(semantic, success, text));
+    --#{$namespace}button-bg: #{color(semantic, success, alt)};
+    --#{$namespace}button-bg-hover: #{color(semantic, success, alt)};
+    --#{$namespace}button-fg: #{color(semantic, success, text)};
   }
 
   &--full-width {
+    display: flex;
     width: 100%;
   }
 
   &--size-small {
-    min-height: size(5);
-    padding-top: size(1);
-    padding-bottom: size(1);
+    @include text(sm);
+
+    min-height: scss-var(size, button-height, sm);
+    padding: size(0.5) size(2);
   }
 
   &__content {
     display: block;
+    user-select: none;
 
-    &+& {
-      margin-left: size(1);
-      user-select: none;
+    .#{$namespace}icon {
+      width: 16px;
+      height: 16px;
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:not([disabled]):active {
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    border-color: ButtonText;
   }
 }

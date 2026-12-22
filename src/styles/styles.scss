@@ -1,25 +1,30 @@
 /// Wayke Ecom Web styles
-/// Author: Alexander Erlandsson (Our Studio)
 /// Based on alexerlandsson/scss-boilerplate (https://github.com/alexerlandsson/scss-boilerplate)
-
-/// This is the entry point for the scss. All files in the project
-/// are loaded into this file.
+/// and styled after the Wayke design system (web-ui-v2).
+///
+/// The widget is embedded on other sites. Every material is therefore
+/// nested under the root element (.waykeecom-root .waykeecom-*), which lifts
+/// it above a host's element selectors (h3, button, input …) and its plain
+/// class selectors alike, and the resets in partials/reset use the root too.
 
 @use 'sass:meta';
 @use 'helpers/breakpoint' as breakpoint;
 @use 'helpers/variable/namespace' as namespace;
 
-// Include non-breakpoint specific styling
-@include meta.load-css('imports/imports');
+@include meta.load-css('imports/partials');
 
-// Include breakpoint specific styling
+#{namespace.$root-element} {
+  @include meta.load-css('imports/imports');
+}
+
 @each $breakpoint, $media-query in breakpoint.$breakpoints {
   @media #{meta.inspect($media-query)} {
-    @include meta.load-css('imports/imports-#{$breakpoint}');
+    #{namespace.$root-element} {
+      @include meta.load-css('imports/imports-#{$breakpoint}');
+    }
   }
 }
 
-// Include print styling
 @media print {
   @include meta.load-css('partials/print/print');
 }

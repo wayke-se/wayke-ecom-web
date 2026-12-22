@@ -79,7 +79,7 @@ class InputCheckbox extends HtmlNode {
     }
 
     this.node.innerHTML = `
-      <div class="waykeecom-input-selection" role="checkbox">
+      <div class="waykeecom-input-selection">
        ${content}
       </div>
     `;

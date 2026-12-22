@@ -10,13 +10,13 @@ export interface KeyValueListItemProps {
 }
 
 const KeyValueListItem = ({ key, value, image }: KeyValueListItemProps) => `
-  <li class="waykeecom-key-value-list__item">
+  <li class="waykeecom-key-value-list__item${image ? ' waykeecom-key-value-list__item--with-image' : ''}">
     ${
       image
         ? `<div class="waykeecom-key-value-list__key">
-            <img src="${image.src}" ${image.srcSet ? `srcSet="${image.srcSet}"` : ''} alt="${
-              image.alt
-            }" class="waykeecom-key-value-list__key-image" />
+            <span class="waykeecom-key-value-list__key-image">
+              ${image.src ? `<img src="${image.src}" ${image.srcSet ? `srcSet="${image.srcSet}"` : ''} alt="${image.alt}" />` : ''}
+            </span>
             <div class="waykeecom-key-value-list__key-label">${key}</div>
           </div>`
         : `<div class="waykeecom-key-value-list__key">${key}</div>`

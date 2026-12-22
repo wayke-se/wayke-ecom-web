@@ -26,6 +26,12 @@ export const prettyNumber = (value: number | null | undefined, settings?: Pretty
   )}${settings?.postfix ? ` ${settings.postfix}` : ''}`;
 };
 
+/** A rate (0.0768) as a percentage with two decimals and a decimal comma: 7,68 %. */
+export const prettyRate = (rate: number | null | undefined) =>
+  rate === undefined || rate === null || Number.isNaN(rate)
+    ? '???'
+    : `${prettyNumber(rate * 100, { decimals: 2 }).replace('.', ',')} %`;
+
 const removeParts = (orginal: string, remove: string) => {
   const orginalSplitt = orginal.split(' ');
   const removeSplitted = remove.split(' ').map((x) => x.toLowerCase());

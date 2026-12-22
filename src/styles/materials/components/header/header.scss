@@ -1,28 +1,40 @@
-@use "../../../helpers" as *;
+/// The dialog's top bar: the dealer's (or Wayke's) logo centred, the close
+/// button on the right (see modal__close).
+
+@use '../../../helpers' as *;
 
 .#{$namespace}header {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  position: relative;
-  height: scss-var(size, header, height);
-  padding: 0 var(--#{$namespace}modal-gutter-x);
+  justify-content: center;
+  height: size(8);
+  padding: 0 calc(var(--#{$namespace}modal-gutter-x) + #{size(5)});
+
+  &__title {
+    display: flex;
+    margin: 0;
+  }
 
   &__logo {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    min-width: 0;
 
     &--wordmark,
     &--symbol {
       display: block;
-      height: scss-var(size, header, height);
-      fill: color(text, main);
+      height: size(3);
+      fill: color(text, strong);
     }
+  }
 
-    img {
-      height: scss-var(size, header, height);
-    }
+  &__logo-image,
+  &__logo-svg {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: size(4);
+    object-fit: contain;
   }
 }

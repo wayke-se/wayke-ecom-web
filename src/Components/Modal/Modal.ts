@@ -1,4 +1,5 @@
 import { MarketCode } from '../../@types/MarketCode';
+import { submitOnEnter } from '../../Utils/submitOnEnter';
 import { trapFocus } from '../../Utils/trapFocus';
 import HtmlNode from '../Extension/HtmlNode';
 import ModalBody from './ModalBody';
@@ -39,6 +40,7 @@ class Modal extends HtmlNode {
     this.props = props;
     this.content = this.render();
     trapFocus(this.node); // Trap focus within the modal
+    submitOnEnter(this.node);
   }
 
   render() {
@@ -46,8 +48,7 @@ class Modal extends HtmlNode {
     const container = new ModalContainer(this.node, { id: `${id}-container` });
     const center = new ModalCenter(container.node, { id: `${id}-center` });
     const dialog = new ModalDialog(center.node, { id: `${id}-dialog` });
-    new ModalClose(dialog.node, { id: `${id}-close`, onClose });
-    new ModalHeader(dialog.node, {
+    const header = new ModalHeader(dialog.node, {
       title,
       logo: this.props.logo,
       logoX2: this.props.logoX2,
@@ -55,10 +56,17 @@ class Modal extends HtmlNode {
       id: `${id}-header`,
       marketCode: this.props.marketCode,
     });
-    const body = new ModalBody(dialog.node, {
+    new ModalClose(header.node, { id: `${id}-close`, onClose });
+    // Only the body and footer scroll; the header stays put above them
+    const scroll = new HtmlNode(dialog.node, {
+      htmlTag: 'div',
+      className: 'waykeecom-modal__scroll',
+      id: `${id}-scroll`,
+    }).node;
+    const body = new ModalBody(scroll, {
       id: `${id}-body`,
     });
-    new ModalFooter(dialog.node, {
+    new ModalFooter(scroll, {
       id: `${id}-footer`,
       marketCode: this.props.marketCode,
     });

@@ -1,4 +1,5 @@
 import i18next from '@i18n';
+import Icon from '../../Templates/Icon';
 import Loader from '../../Templates/Loader';
 import HtmlNode from '../Extension/HtmlNode';
 
@@ -51,30 +52,21 @@ class ButtonAddRemove extends HtmlNode {
     if (selected) {
       buttonClassName.push('waykeecom-button--success');
     } else {
-      buttonClassName.push('waykeecom-button--action-alt');
+      buttonClassName.push('waykeecom-button--primary');
     }
 
-    const selectedIcon = selected
-      ? '<path d="M12.3 3.3 6 9.6 3.7 7.3c-.4-.4-1-.4-1.4 0-.4.4-.4 1 0 1.4l3 3c.4.4 1 .4 1.4 0l7-7c.4-.4.4-1 0-1.4-.4-.4-1-.4-1.4 0z"/>'
-      : '<path d="M14 7v2H9v5H7V9H2V7h5V2h2v5h5z" />';
+    const selectedIcon = Icon(selected ? 'check' : 'plus');
 
     this.node.innerHTML = `
       <button
         type="button"
         ${id ? `id="${id}"` : ''}
         title="${title}"
-        ${disabled && `disabled=""`} 
+        ${disabled ? `disabled=""` : ''} 
         class="${buttonClassName.join(' ')}"
       >
         <span class="waykeecom-button__content">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 16 16"
-            class="waykeecom-icon"
-            data-icon="${selected ? 'Check' : 'Plus'}"
-          >
-            ${selectedIcon}
-          </svg>
+          ${selectedIcon}
         </span>
         <span class="waykeecom-button__content">${title}</span>
         ${

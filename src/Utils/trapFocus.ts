@@ -1,4 +1,8 @@
 export function trapFocus(modalElement: HTMLElement) {
+  // The modal node is reused when the widget re-renders; listen only once
+  if (modalElement.dataset.waykeecomTrapFocus) return;
+  modalElement.dataset.waykeecomTrapFocus = 'true';
+
   modalElement.addEventListener('keydown', (e: KeyboardEvent) => {
     if (e.key === 'Tab') {
       const focusableSelector =

@@ -1,7 +1,14 @@
-@use "../../../helpers" as *;
+/// The preview's closing panel with the reasons to buy online.
+
+@use '../../../helpers' as *;
 
 .#{$namespace}footer {
-  padding: var(--#{$namespace}modal-gutter);
-  margin: var(--#{$namespace}modal-gutter-y) var(--#{$namespace}modal-gutter-negative-x) 0 var(--#{$namespace}modal-gutter-negative-x);
+  margin-top: size(3);
+  padding: size(2);
+  border-radius: scss-var(border, radius, alt);
   background-color: color(bg, alt);
+
+  @media (width >= 600px) {
+    padding: size(3);
+  }
 }
