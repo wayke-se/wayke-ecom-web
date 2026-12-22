@@ -125,6 +125,8 @@
   }
 
   &__meta {
+    // A row of its own under the name and price, like the sections below
+    flex: 1 1 100%;
     margin-top: size(2);
     padding-top: size(2);
     border-top: 1px solid color(border, main);
