@@ -4,7 +4,7 @@
   "description": "Wayke Ecom Web",
   "type": "module",
   "module": "dist/index.mjs",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
   "types": "dist/index.d.ts",
   "homepage": "https://github.com/wayke-se/wayke-ecom-web",
   "repository": {
