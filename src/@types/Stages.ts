@@ -42,13 +42,7 @@ interface Accessories {
 }
 
 export type StageTypes =
-  | Customer
-  | CentralStorage
-  | Delivery
-  | TradeIn
-  | Financial
-  | Insurance
-  | Accessories;
+  Customer | CentralStorage | Delivery | TradeIn | Financial | Insurance | Accessories;
 
 export interface StageMapper {
   customer: Customer;

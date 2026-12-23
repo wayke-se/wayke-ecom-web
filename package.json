@@ -1,10 +1,10 @@
 {
   "name": "@wayke-se/ecom-web",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "description": "Wayke Ecom Web",
   "type": "module",
   "module": "dist/index.mjs",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
   "types": "dist/index.d.ts",
   "homepage": "https://github.com/wayke-se/wayke-ecom-web",
   "repository": {
@@ -33,29 +33,29 @@
     ]
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@types/node": "^26.6.11",
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "^26.6.12",
     "@types/object-path": "^0.11.4",
     "@types/sanitize-html": "^2.16.2",
     "esbuild": "^0.28.2",
     "esbuild-sass-plugin": "^3.7.0",
     "husky": "^9.1.7",
     "jest-theories": "^1.5.1",
-    "jsdom": "^31.0.1",
-    "lint-staged": "^17.6.2",
-    "rimraf": "^6.1.4",
-    "stylelint": "^18.1.0",
+    "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.1",
+    "rimraf": "^6.1.6",
+    "stylelint": "^18.2.0",
     "stylelint-config-prettier-scss": "^1.0.0",
     "stylelint-config-standard-scss": "^18.0.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "i18next": "^27.2.10",
-    "marked": "^18.3.0",
+    "i18next": "^27.2.16",
+    "marked": "^18.4.4",
     "object-path": "^0.11.8",
     "redux": "^5.0.1",
-    "sanitize-html": "^2.18.2"
+    "sanitize-html": "^2.19.0"
   },
   "files": [
     "dist"
@@ -64,7 +64,7 @@
     "node": ">=24.0.0"
   },
   "volta": {
-    "node": "24"
+    "node": "26"
   },
   "allowScripts": {
     "esbuild": false,
